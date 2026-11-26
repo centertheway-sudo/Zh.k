@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Навігатор" />
+  <meta name="theme-color" content="#F3ECDD" />
+  <title>Персональний навігатор відновлення</title>
+  <style>
+    /* =========================================================================
+       ПОВНІСТЮ АВТОНОМНИЙ OFF-LINE / GITHUB PAGES / IPAD & MOBILE READY CSS
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light;
+      --cw-cream: #F3ECDD;
+      --cw-parchment: #F7F2E9;
+      --cw-peach: #FEEEDF;
+      --cw-green: #1E2B24;
+      --cw-green-soft: #3A5A47;
+      --cw-gold: #CDAE74;
+      --cw-ink-2: #3E463F;
+      --cw-muted: #5A5F57;
+      --cw-border: #DDD3BE;
+    }
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+    }
+    body {
+      margin: 0;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 3.5rem);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+      background-color: #F3ECDD;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(226, 192, 137, 0.28), transparent 40%),
+        radial-gradient(circle at 90% 16%, rgba(254, 238, 223, 0.9), transparent 46%),
+        radial-gradient(circle at 68% 92%, rgba(183, 199, 180, 0.30), transparent 50%);
+      color: #1E2B24;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      margin: 0;
+      font-family: 'New York', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.12;
+      color: #1E2B24;
+    }
+    h2 { font-size: 1.55rem; }
+    h3 { font-size: 1.25rem; }
+    @media (min-width: 640px) {
+      h2 { font-size: 1.85rem; }
+      h3 { font-size: 1.4rem; }
+    }
+    p, ul, ol, figure, blockquote { margin: 0; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 100%;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { background: transparent; border: 0; padding: 0; cursor: pointer; }
+    table { border-collapse: collapse; width: 100%; }
+    ::selection { background: rgba(205, 174, 116, 0.35); }
+    :focus-visible { outline: 2px solid var(--cw-green-soft); outline-offset: 2px; }
+
+    /* Поверхні та скляний ефект */
+    .card-surface {
+      background-color: rgba(247, 242, 233, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid #DDD3BE;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 30px rgba(30, 43, 36, 0.04);
+    }
+    .bg-hero {
+      background: linear-gradient(135deg, #263A2F 0%, #1E2B24 100%);
+      color: #F7F2E9;
+      border: 1px solid #34483C;
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 36px rgba(30, 43, 36, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow-1 {
+      pointer-events: none;
+      position: absolute;
+      top: -6rem;
+      right: -6rem;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 9999px;
+      background: rgba(226, 192, 137, 0.16);
+      filter: blur(32px);
+    }
+    .hero-glow-2 {
+      pointer-events: none;
+      position: absolute;
+      bottom: -6rem;
+      left: 33%;
+      width: 16rem;
+      height: 16rem;
+      border-radius: 9999px;
+      background: rgba(223, 197, 184, 0.12);
+      filter: blur(32px);
+    }
+
+    /* Типографіка */
+    .text-ink { color: #1E2B24; }
+    .text-body { color: #3E463F; }
+    .text-muted { color: #5A5F57; }
+    .text-sage { color: #3A5A47; }
+    .text-warm { color: #6B5235; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .text-xs { font-size: 0.78rem; line-height: 1.35; }
+    .text-sm { font-size: 0.9rem; line-height: 1.45; }
+    .text-base { font-size: 1rem; line-height: 1.5; }
+    .text-xl { font-size: 1.35rem; line-height: 1.25; }
+    .text-2xl { font-size: 1.65rem; line-height: 1.15; }
+    @media (min-width: 640px) {
+      .text-2xl { font-size: 2rem; }
+    }
+    .leading-relaxed { line-height: 1.6; }
+    .leading-snug { line-height: 1.35; }
+    .mono-label {
+      font-family: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      font-size: 0.68rem;
+    }
+    .underline-gold {
+      border-bottom: 2px solid #CDAE74;
+      padding-bottom: 2px;
+    }
+    .inline-underline-gold {
+      text-decoration: underline;
+      text-decoration-color: #CDAE74;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+      font-weight: 500;
+      color: #1E2B24;
+    }
+
+    /* Плаваюча капсула навігації (верхній хедер для телефонів та iPad) */
+    .sticky-nav-wrap {
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 0.65rem);
+      z-index: 40;
+      padding: 0 0.65rem;
+      pointer-events: none;
+    }
+    @media (min-width: 640px) {
+      .sticky-nav-wrap {
+        top: calc(env(safe-area-inset-top, 0px) + 0.9rem);
+        padding: 0 1.5rem;
+      }
+    }
+    .nav-capsule {
+      pointer-events: auto;
+      max-width: 56rem;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background-color: rgba(247, 242, 233, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 1px rgba(221, 211, 190, 0.85), 0 12px 36px rgba(30, 43, 36, 0.08);
+      padding: 0.35rem;
+      overflow: hidden;
+    }
+    .capsule-list {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 0.2rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      border-radius: 9999px;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .capsule-list::-webkit-scrollbar { display: none; }
+    @media (min-width: 640px) {
+      .capsule-list { justify-content: space-between; gap: 0.25rem; }
+    }
+
+    .capsule-btn {
+      position: relative;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.35rem;
+      padding: 0.45rem 0.65rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #3E463F;
+      transition: all 0.28s ease;
+    }
+    @media (min-width: 640px) {
+      .capsule-btn { padding: 0.5rem 0.95rem; }
+    }
+    .capsule-btn:hover { background-color: rgba(238, 230, 211, 0.85); color: #1E2B24; }
+    .capsule-btn.is-active {
+      background-color: #1E2B24;
+      color: #F7F2E9;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(30, 43, 36, 0.18);
+    }
+    .capsule-label {
+      overflow: hidden;
+      white-space: nowrap;
+      max-width: 0;
+      opacity: 0;
+      margin-left: 0;
+      transition: max-width 0.3s ease, opacity 0.25s ease, margin-left 0.3s ease;
+    }
+    .capsule-btn.is-active .capsule-label,
+    .capsule-btn:hover .capsule-label,
+    .capsule-btn:focus-visible .capsule-label {
+      max-width: 110px;
+      opacity: 1;
+      margin-left: 0.4rem;
+    }
+    @media (min-width: 640px) {
+      .capsule-label {
+        max-width: 110px;
+        opacity: 1;
+        margin-left: 0.45rem;
+      }
+    }
+
+    /* Основна сітка (мобільний, iPad, десктоп) */
+    .page-shell {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 1.25rem 0.875rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .page-shell { padding: 1.5rem 1.5rem 0; }
+    }
+    /* Бічний сайдбар вмикається на широкому iPad Landscape / Desktop (від 960px) */
+    @media (min-width: 960px) {
+      .page-shell { flex-direction: row; align-items: flex-start; }
+    }
+    @media (min-width: 1024px) {
+      .page-shell { padding: 1.5rem 2rem 0; }
+    }
+
+    .sidebar-col { display: none; }
+    @media (min-width: 960px) {
+      .sidebar-col {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        width: 16.5rem;
+        flex-shrink: 0;
+        position: sticky;
+        top: 5.25rem;
+      }
+    }
+    @media (min-width: 1100px) {
+      .sidebar-col { width: 18rem; }
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .sidebar-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.72rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #3E463F;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .sidebar-nav-btn:hover { background-color: rgba(238, 230, 211, 0.85); }
+    .sidebar-nav-btn.is-active {
+      background-color: #1E2B24;
+      color: #F7F2E9;
+      box-shadow: 0 6px 20px rgba(30, 43, 36, 0.18);
+    }
+
+    /* Вертикальні інтервали та сітки */
+    .stack-6 > * + * { margin-top: 1.5rem; }
+    .stack-5 > * + * { margin-top: 1.25rem; }
+    .stack-4 > * + * { margin-top: 1rem; }
+    .stack-3 > * + * { margin-top: 0.75rem; }
+    .stack-2-5 > * + * { margin-top: 0.625rem; }
+    .stack-2 > * + * { margin-top: 0.5rem; }
+    .stack-1-5 > * + * { margin-top: 0.375rem; }
+    .stack-1 > * + * { margin-top: 0.25rem; }
+
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.15rem; }
+    .p-6 { padding: 1.35rem; }
+    @media (min-width: 640px) {
+      .sm-p-5 { padding: 1.25rem; }
+      .sm-p-6 { padding: 1.5rem; }
+      .sm-p-8 { padding: 2rem; }
+      .sm-px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+
+    .grid-2-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.625rem; }
+    .grid-cols-1-md-2 { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .grid-cols-1-md-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 700px) {
+      .grid-cols-1-md-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-cols-1-md-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-2-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* Бейджі та плашки */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border: 1px solid transparent;
+      line-height: 1.25;
+    }
+    .pill-neutral { background-color: #ECE3CF; color: #3E463F; border-color: #D8CDB5; }
+    .pill-dark { background-color: #1E2B24; color: #F7F2E9; border-color: #1E2B24; }
+    .pill-sage { background-color: #E4EADF; color: #2E4A3A; border-color: #C8D5C6; }
+    .pill-amber { background-color: #F3E6C8; color: #7A6532; border-color: #E2D3B0; }
+    .pill-terra { background-color: #EEDAD4; color: #7B3F33; border-color: #DFC0B7; }
+    .pill-pause { background-color: #DDE5D9; color: #2E4A3A; border-color: #B7C7B4; }
+
+    /* Таблиці та плавний скрол на iPad / телефонах */
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1rem;
+      border: 1px solid #DDD3BE;
+      background-color: rgba(251, 248, 241, 0.8);
+    }
+    th, td { border-bottom: 1px solid #E3DAC4; }
+    thead th {
+      background-color: rgba(238, 230, 211, 0.9);
+      color: #3E463F;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    tbody tr:hover { background-color: rgba(241, 234, 218, 0.65); }
+
+    /* Модальне вікно */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background-color: rgba(30, 43, 36, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 32rem;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 1.5rem;
+      background-color: rgba(247, 242, 233, 0.97);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 0 1px #D8CDB5, 0 24px 60px rgba(30, 43, 36, 0.22);
+      padding: 1.4rem;
+    }
+
+    /* Кастомний скролбар */
+    ::-webkit-scrollbar { height: 6px; width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(221, 211, 190, 0.5); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: rgba(90, 95, 87, 0.45); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(58, 90, 71, 0.75); }
+
+    .svg-icon {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .svg-icon-sm { width: 0.875rem; height: 0.875rem; }
+    .svg-icon-lg { width: 1.25rem; height: 1.25rem; }
+    .svg-icon-xl { width: 1.45rem; height: 1.45rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Плаваюча прозора округла капсула навігації -->
+  <div class="sticky-nav-wrap">
+    <nav aria-label="Головна навігація" class="nav-capsule">
+      <div id="capsule-nav" class="capsule-list"></div>
+    </nav>
+  </div>
+
+  <!-- Основна сітка: бічна панель зліва (iPad Landscape / Десктоп) + контент -->
+  <div class="page-shell">
+    <aside class="sidebar-col">
+      <nav id="desktop-nav" class="card-surface p-3 stack-1"></nav>
+
+      <div class="card-surface p-4 stack-2-5 text-xs" style="background-color: rgba(251, 235, 219, 0.78); border-color: #E4D1C2;">
+        <div style="display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: #6F3F32;">
+          <span class="icon-slot" data-icon="alert-triangle" data-size="sm"></span>
+          <span>Пам’ятка безпеки</span>
+        </div>
+        <p class="text-body leading-relaxed" style="color: #59473E;">
+          <strong>Алергія:</strong> фторхінолони.
+        </p>
+        <p class="text-body leading-relaxed" style="color: #59473E;">
+          <strong>Пауза:</strong> антипаразитарна чистка відкладена до відновлення ЛФ (40 → 60+), феритину (18,2 → 50+) та білка.
+        </p>
+        <button type="button" data-goto-tab="safety" class="goto-tab-btn font-semibold" style="color: #6F3F32; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.25rem;">
+          <span>Усі обмеження</span>
+          <span class="icon-slot" data-icon="chevron-right" data-size="sm"></span>
+        </button>
+      </div>
+    </aside>
+
+    <main id="main-content" class="main-col"></main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. ВБУДОВАНІ SVG-ІКОНКИ (100% ОФЛАЙН ТА СТАБІЛЬНИЙ РЕНДЕР НА IPAD)
+    // =========================================================================
+    const SVG_PATHS = {
+      'compass': '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      'calendar-check': '<rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/>',
+      'map': '<polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" x2="9" y1="3" y2="18"/><line x1="15" x2="15" y1="6" y2="21"/>',
+      'flask-conical': '<path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/>',
+      'utensils': '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+      'home': '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',
+      'shield-alert': '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+      'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+      'chevron-up': '<path d="m18 15-6-6-6 6"/>',
+      'check': '<path d="M20 6 9 17l-5-5"/>',
+      'unlock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+      'lock': '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+      'sparkles': '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>',
+      'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+      'sliders-horizontal': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><circle cx="12" cy="4" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="14" cy="20" r="2"/>',
+      'check-circle-2': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'circle': '<circle cx="12" cy="12" r="10"/>',
+      'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+      'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+      'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      'droplets': '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+      'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+      'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+      'flame': '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+      'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      'file-check-2': '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m3 15 2 2 4-4"/>',
+      'stethoscope': '<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+    };
+
+    function iconHtml(name, size = 'md') {
+      const sizeClass = size === 'sm' ? 'svg-icon svg-icon-sm' : size === 'lg' ? 'svg-icon svg-icon-lg' : size === 'xl' ? 'svg-icon svg-icon-xl' : 'svg-icon';
+      const paths = SVG_PATHS[name] || SVG_PATHS['info'];
+      return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+    }
+
+    function hydrateStaticIcons() {
+      document.querySelectorAll('.icon-slot').forEach((el) => {
+        const name = el.getAttribute('data-icon');
+        const size = el.getAttribute('data-size') || 'md';
+        el.innerHTML = iconHtml(name, size);
+      });
+    }
+
+    // =========================================================================
+    // 1. БАЗА ДАНИХ ПРОТОКОЛУ, АНАЛІЗІВ ТА КУРСІВ
+    // =========================================================================
+
+    const INITIAL_GATES = {
+      crpLow: false,
+      ultrasoundClear: false,
+      homocysteineHigh: false,
+      copperNormal: false,
+      sulfurTolerated: false,
+    };
+
+    const GATE_ITEMS = [
+      {
+        id: 'crpLow',
+        title: 'Свіжий СРБ < 1,0 мг/л (наприкінці 2-го тижня)',
+        unlocks: 'Відкриває Ліпосомальне залізо (30 мг) та дозволяє завершити Лактоферин (виключається Магній L-треонат зранку).',
+        lockedHint: 'Поки СРБ ≥ 1,0 або не перевірений — залізо заборонено, продовжуємо Лактоферин 250 мг ввечері.',
+      },
+      {
+        id: 'ultrasoundClear',
+        title: 'УЗД ОЧП без великих каменів у жовчному (кінець 2-го тижня)',
+        unlocks: 'Відкриває Екстракт артишоку (300–500 мг в обід) на тижнях 3–6.',
+        lockedHint: 'Без УЗД ОЧП жовчогінний артишок заблокований з міркувань безпеки.',
+      },
+      {
+        id: 'homocysteineHigh',
+        title: 'Гомоцистеїн > 7 мкмоль/л (наприкінці 2-го тижня)',
+        unlocks: 'Вмикає KAL Methyl Folate 100 мкг (1/4 таб. з 400 мкг) зі сніданком на 6 тижнів (Т3–Т8).',
+        lockedHint: 'Якщо гомоцистеїн ≤ 7 мкмоль/л, достатньо Folinic Acid + TRI B12 без додаткового метилфолату.',
+      },
+      {
+        id: 'copperNormal',
+        title: 'Мідь та церулоплазмін у середині норми (на 2-му тижні)',
+        unlocks: 'Дозволяє залишити 2 капс. Цинк-L-карнозину на тижнях 5–8.',
+        lockedHint: 'На тижнях 5–8 знижуємо Цинк-L-карнозин до 1 капс./день (8 мг цинку), щоб не обвалити мідь (критично для ферменту DBH).',
+      },
+      {
+        id: 'sulfurTolerated',
+        title: 'Гарна переносимість сірки/таурину + пройдений курс селену (після 8-го тижня)',
+        unlocks: 'Відкриває BroccoMax (сульфорафан, 1 капс. в обід) з 9-го тижня на 3 місяці.',
+        lockedHint: 'BroccoMax стартує лише з 9-го тижня після відновлення на 8-тижневому протоколі та підтвердженої переносимості сірки.',
+      },
+    ];
+
+    const TIME_SLOTS = [
+      { id: 'before_breakfast_water', label: 'До сніданку (за 1 год – 40 хв)', tag: 'fasting', icon: 'droplets' },
+      { id: 'before_breakfast_drops', label: 'До сніданку (через 10–15 хв після води)', tag: 'fasting', icon: 'sun' },
+      { id: 'breakfast', label: 'Із сніданком (білково-жировим)', tag: 'food', icon: 'sun' },
+      { id: 'mid_morning', label: 'Між сніданком і обідом (через 2–3 год)', tag: 'fasting', icon: 'clock' },
+      { id: 'before_lunch', label: 'Перед обідом (за 15–20 хв)', tag: 'fasting', icon: 'clock' },
+      { id: 'lunch', label: 'Під час обіду', tag: 'food', icon: 'flame' },
+      { id: 'after_meal_2h', label: 'Через 2 год після їжі / добавок', tag: 'fasting', icon: 'droplets' },
+      { id: 'dinner', label: 'Рання вечеря (до 19:00)', tag: 'food', icon: 'moon' },
+      { id: 'bedtime', label: 'Перед сном (за 30–60 хв)', tag: 'fasting', icon: 'moon' },
+    ];
+
+    const STAGES_META = [
+      { id: 'w1', label: 'Тиждень 1', sub: 'М’який старт' },
+      { id: 'w2', label: 'Тиждень 2', sub: 'Робочі дози Фази 1' },
+      { id: 'w3', label: 'Тиждень 3', sub: 'Старт Фази 2 (УЗД/СРБ)' },
+      { id: 'w4_8', label: 'Тижні 4–8+', sub: 'Повна схема + Т9' },
+    ];
+
+    const STAGE_DESCRIPTIONS = {
+      w1: {
+        title: 'Тиждень 1 — М’який старт',
+        subtitle: 'Заспокоюємо слизову, запускаємо жовч на мінімальних дозах (Таурин 250 мг, Лецитин 1 капс.) та перевіряємо реакцію на сірку й тиск.',
+      },
+      w2: {
+        title: 'Тиждень 2 — Робочі дози Фази 1',
+        subtitle: 'Піднімаємо Лецитин до 2 капс., Таурин до 500 мг (при стабільному тиску), додаємо Folinic Acid. Наприкінці тижня — УЗД ОЧП та аналізи.',
+      },
+      w3: {
+        title: 'Тиждень 3 — Старт Фази 2 (після УЗД та СРБ)',
+        subtitle: 'Підключаємо Артишок (після УЗД ОЧП), Селенометіонін, Кальцію D-глюкарат (CDG) та Ліпосомальне залізо (суворо при СРБ < 1,0!).',
+      },
+      w4_8: {
+        title: 'Тижні 4–8+ — Повна схема детоксу та перехід до Т9',
+        subtitle: 'Після 6-го тижня завершуються Глутамін, Артишок і Селен (перерва 1 міс.). З 9-го тижня за переносимістю додається BroccoMax.',
+      },
+    };
+
+    const NAV_ITEMS = [
+      { id: 'overview', label: 'Огляд та старт', shortLabel: 'Огляд', icon: 'compass' },
+      { id: 'schedule', label: 'Мій розклад', shortLabel: 'Розклад', icon: 'calendar-check' },
+      { id: 'matrix', label: 'Схема прийому та дозування (Т1–Т15)', shortLabel: 'Схема', icon: 'map' },
+      { id: 'labs', label: 'Мої аналізи та тіло', shortLabel: 'Аналізи', icon: 'flask-conical' },
+      { id: 'lifestyle', label: 'Ритм дня та раціон', shortLabel: 'Раціон', icon: 'utensils' },
+      { id: 'environment', label: 'Середовище і побут', shortLabel: 'Побут', icon: 'home' },
+      { id: 'safety', label: 'Контроль і стоп-сигнали', shortLabel: 'Контроль', icon: 'shield-alert' },
+    ];
+
+    function getScheduleForStage(stage, gates) {
+      const items = [];
+
+      items.push({
+        id: 'warm_water',
+        slot: 'before_breakfast_water',
+        name: 'Тепла фільтрована вода',
+        dose: '1 чашка (200–250 мл)',
+        rules: 'Натще, температура вище кімнатної. Перший прийом їжі — не раніше ніж через 30–40 хв.',
+        goal: 'М’яко пробуджує жовчовідтік, захищає слизову ШКТ і заспокоює сфінктери.',
+        duration: 'Постійна корисна рутина',
+        warning: null,
+        badge: null,
+      });
+
+      if (stage === 'w1') {
+        items.push({
+          id: 'b12_drops',
+          slot: 'before_breakfast_drops',
+          name: 'Вітаміни TRI B12 (поки без B9)',
+          dose: '1 піпетка (7 крапель)',
+          rules: 'Під язик вранці до сніданку, потримати 1–2 хв і проковтнути.',
+          goal: 'Поповнення дефіциту B12 (поточний рівень 182 пг/мл) та запуск циклу метилювання.',
+          duration: '2 місяці → контроль B12 і гомоцистеїну',
+          warning: 'Стежити за нервовою системою: при роздратованості чи головному болю не підвищувати дозу.',
+          badge: 'Старт',
+        });
+      } else if (stage === 'w2') {
+        items.push({
+          id: 'b12_drops',
+          slot: 'before_breakfast_drops',
+          name: 'Вітаміни TRI B12 + ДОДАЄМО CGN Folinic Acid',
+          dose: '14 крапель TRI B12 (2 піпетки) + 1 крапля CGN Folinic Acid',
+          rules: 'Під язик вранці до сніданку, потримати 1–2 хв і проковтнути.',
+          goal: 'М’яка кофакторна підтримка фолатного циклу без перевантаження COMT.',
+          duration: '2 місяці → контроль B12 і гомоцистеїну',
+          warning: 'Перевіряємо відсутність роздратованості або порушень сну.',
+          badge: 'Зміна дози + Нове',
+        });
+      } else {
+        items.push({
+          id: 'b12_drops',
+          slot: 'before_breakfast_drops',
+          name: 'Вітаміни TRI B12 + CGN Folinic Acid',
+          dose: 'До 21 краплі TRI B12 (3 піпетки) + 1 крапля CGN Folinic Acid',
+          rules: 'Під язик вранці до сніданку, потримати 1–2 хв і проковтнути.',
+          goal: 'Вихід на робочу дозу для підняття B12 та зниження гомоцистеїну (ціль 5–7 мкмоль/л).',
+          duration: '2 місяці (до 8-го тижня) → аналізи',
+          warning: 'Обов’язково перевіряємо, чи не виникає роздратованості — за потреби відкочуємось до 14 крапель.',
+          badge: stage === 'w3' ? 'Підвищення до 21 кр.' : null,
+        });
+      }
+
+      items.push({
+        id: 'enzymes_breakfast',
+        slot: 'breakfast',
+        name: 'Enzymedica Digest Basic',
+        dose: '1 капсула',
+        rules: 'З першим шматком (ложкою) їжі — виключно під щільний прийом їжі!',
+        goal: 'Повноцінне засвоєння білка (яйця, сочевиця, нут) без важкості й бродіння.',
+        duration: '2 місяці (8 тижнів)',
+        warning: 'Якщо прийом їжі легкий або це перекус — ензими не вживаються.',
+        badge: null,
+      });
+
+      items.push({
+        id: 'lecithin',
+        slot: 'breakfast',
+        name: 'Соняшниковий лецитин (NOW Sunflower Lecithin)',
+        dose: stage === 'w1' ? '1 капсула (1200 мг) — адаптація' : '2 капсули (2400 мг)',
+        rules: 'Під час білково-жирового сніданку.',
+        goal: 'Фосфоліпіди для текучості жовчі та холін для підтримки циклу метилювання і печінки.',
+        duration: '3 місяці і тривало',
+        warning: null,
+        badge: stage === 'w2' ? 'Підвищення до 2 капс.' : null,
+      });
+
+      items.push({
+        id: 'eaa',
+        slot: 'breakfast',
+        name: 'Комплекс незамінних амінокислот (EAA)',
+        dose: '5 г (1 порція)',
+        rules: 'Розчинити у воді, приймати із сніданком або обідом.',
+        goal: 'Закриття дефіциту валіну, ізолейцину, гістидину, проліну; підняття загального білка (72,3 → 75+) і трансферину (225).',
+        duration: '2 місяці (8 тижнів)',
+        warning: 'Обирати виключно чистий порошок без сукралози, ароматизаторів і барвників!',
+        badge: null,
+      });
+
+      items.push({
+        id: 'omega3',
+        slot: 'breakfast',
+        name: 'Омега-3 (очищений риб’ячий жир або з мікроводоростей)',
+        dose: '1000 мг сумарно EPA + DHA на день',
+        rules: 'Під час основного прийому їжі з жирами.',
+        goal: 'Протизапальна підтримка (зниження СРБ), еластичність клітинних мембран та судин.',
+        duration: '3 місяці (12 тижнів)',
+        warning: null,
+        badge: null,
+      });
+
+      items.push({
+        id: 'd3k2',
+        slot: 'breakfast',
+        name: 'Вітамін D3 + K2 (форма MK-7)',
+        dose: '2000 МО D3 + 100 мкг K2 (MK-7)',
+        rules: 'Вранці під час жирового сніданку.',
+        goal: 'Підтримка оптимального рівня D3 (при поточному 41,3) та правильний обмін кальцію.',
+        duration: 'Осінь – зима – березень включно',
+        warning: 'Вищі дози не потрібні за поточного рівня 41,3.',
+        badge: null,
+      });
+
+      items.push({
+        id: 'acerola',
+        slot: 'breakfast',
+        name: 'Ацерола Swanson (натуральний вітамін С)',
+        dose: '2 капсули на день (250 мг віт. С)',
+        rules: 'Із сніданком.',
+        goal: 'Ключовий кофактор ферменту DBH (перетворення дофаміну в норадреналін — енергія і тиск), підняття ЛФ, підтримка наднирників та засвоєння заліза.',
+        duration: '2 місяці (8 тижнів)',
+        warning: null,
+        badge: null,
+      });
+
+      if (stage === 'w1' || stage === 'w2') {
+        items.push({
+          id: 'mg_threonate',
+          slot: 'breakfast',
+          name: 'Магній L-треонат',
+          dose: 'Твоя звичайна ранкова доза',
+          rules: 'Із сніданком (ураховувати при розрахунку вечірнього магнію).',
+          goal: 'Когнітивна підтримка, м’яка релаксація нервової системи.',
+          duration: 'Тижні 1–2 (виключається при старті заліза з 3-го тижня)',
+          warning: null,
+          badge: null,
+        });
+      } else {
+        items.push({
+          id: 'liposomal_iron',
+          slot: 'breakfast',
+          name: gates.crpLow
+            ? 'Ліпосомальне залізо (Магній L-треонат виключено)'
+            : 'Ліпосомальне залізо [ЗАБЛОКОВАНО: потрібен СРБ < 1,0]',
+          dose: '30 мг елементарного заліза щодня',
+          rules: 'Можна вживати з їжею; на час прийому заліза виключаємо ранковий Магній L-треонат.',
+          goal: 'Підняття феритину (18,2 → 50–60+), сироваткового заліза (7,26) та конверсії Т4 → Т3.',
+          duration: '2 місяці (далі перерва 7–10 днів і контроль феритину)',
+          warning: 'СУВОРО за умови свіжого СРБ < 1,0 мг/л! Витримувати інтервал 3–4 год із цинком, магнієм, CDG, кавою та чаєм!',
+          badge: gates.crpLow ? 'Умова виконана • Нове' : 'Потрібен аналіз СРБ',
+          isCondition: true,
+          isUnlocked: gates.crpLow,
+        });
+
+        items.push({
+          id: 'selenium',
+          slot: 'breakfast',
+          name: 'L-Селенометіонін',
+          dose: '100 мкг',
+          rules: 'Відразу після сніданку.',
+          goal: 'Активація ферментів-дейодиназ для перетворення Т4 у Т3 (при ІПК 0,27), зниження АТ-ТПО (41,3) та антиоксидантний захист.',
+          duration: stage === 'w3'
+            ? '1 місяць (Т3–Т6), далі ОБОВ’ЯЗКОВА перерва 1 міс.!'
+            : 'Завершити 1-місячний курс наприкінці 6-го тижня, далі перерва 1 місяць!',
+          warning: 'Без йоду / Келпу! Обов’язковий антиоксидантний фон перед введенням BroccoMax на 9-му тижні.',
+          badge: stage === 'w3' ? 'Нове (Т3–Т6)' : 'Перерва після Т6',
+        });
+
+        items.push({
+          id: 'methyl_folate',
+          slot: 'breakfast',
+          name: gates.homocysteineHigh
+            ? 'KAL Methyl Folate 400 мкг'
+            : 'KAL Methyl Folate 400 мкг [ОПЦІЙНО: якщо Гомоцистеїн > 7]',
+          dose: '1/4 таблетки (100 мкг)',
+          rules: 'Разом зі сніданком.',
+          goal: 'Додаткова підтримка метилювання та зниження гомоцистеїну до цільових 5–7 мкмоль/л.',
+          duration: '6 тижнів (Т3–Т8)',
+          warning: 'Вводити ТІЛЬКИ якщо свіжий Гомоцистеїн наприкінці 2-го тижня виявився > 7 мкмоль/л. Стежити за відсутністю тривоги (COMT).',
+          badge: gates.homocysteineHigh ? 'Умова виконана • Нове' : 'За умовою аналізу',
+          isCondition: true,
+          isUnlocked: gates.homocysteineHigh,
+        });
+      }
+
+      items.push({
+        id: 'glutamine',
+        slot: 'mid_morning',
+        name: 'L-глутамін (чистий безмолочний порошок) — опціонально',
+        dose: '2 г 1 раз на день',
+        rules: 'Через 2–3 год після сніданку (або через 30 хв, якщо натще некомфортно).',
+        goal: 'Глибоке відновлення ентероцитів та загоєння слизової шлунка й кишківника.',
+        duration: stage === 'w4_8' ? 'Завершити наприкінці 6-го тижня (курс 6 тижнів)' : '6 тижнів (Т1–Т6)',
+        warning: 'Стежити за переносимістю: при появі тривоги, головного болю, роїння думок чи важкості заснути — скасувати!',
+        badge: stage === 'w4_8' ? 'До кінця 6-го тижня' : null,
+      });
+
+      items.push({
+        id: 'taurine',
+        slot: 'before_lunch',
+        name: stage === 'w1'
+          ? '1/2 склянки чаю з ромашки + Таурин (старт)'
+          : '1/2 склянки чаю з ромашки + Таурин',
+        dose: stage === 'w1' ? '250 мг 1 раз на день' : '500 мг 1 раз на день',
+        rules: 'За 15–20 хв до обіду.',
+        goal: 'Розрідження жовчі, кон’югація токсинів та естрогенів (Фаза II детоксу в печінці), поповнення дефіциту таурину.',
+        duration: '2 місяці (8 тижнів)',
+        warning: stage === 'w1'
+          ? 'У 1-й тиждень відстежити артеріальний тиск (особливість DBH) та реакцію на сірку!'
+          : 'Якщо тиск тримається стабільно — тримаємо 500 мг.',
+        badge: stage === 'w2' ? 'Підвищення до 500 мг' : null,
+      });
+
+      items.push({
+        id: 'enzymes_lunch',
+        slot: 'lunch',
+        name: 'Enzymedica Digest Basic',
+        dose: '1 капсула',
+        rules: 'З першим шматком (ложкою) їжі — виключно під щільну їжу.',
+        goal: 'Повноцінне перетравлення бобових (нут, сочевиця) або риби та білків.',
+        duration: '2 місяці (8 тижнів)',
+        warning: 'Не вживати під легкі перекуси.',
+        badge: null,
+      });
+
+      items.push({
+        id: 'zinc_carnosine',
+        slot: 'lunch',
+        name: 'Цинк-L-карнозин (Doctor’s Best)',
+        dose: stage === 'w4_8'
+          ? (gates.copperNormal ? '2 капсули (мідь/церулоплазмін у нормі)' : '1 капсула на день на Т5–Т8 (8 мг цинку)')
+          : '2 капсули (75 мг комплексу)',
+        rules: 'Можна спробувати по 1 капс. за 30 хв до їжі та підняти до 2, але якщо викликає нудоту чи біль у животі — вживати з першими шматками їжі.',
+        goal: 'Загоєння слизової ШКТ, поповнення гістидину та підняття лужної фосфатази (40 → 60+).',
+        duration: '8 тижнів',
+        warning: stage === 'w4_8'
+          ? 'Тижні 5–8: залишаємо 2 капс. ТІЛЬКИ якщо мідь/церулоплазмін на 2-му тижні в середині норми, інакше знижуємо до 1 капс.! Не поєднувати з залізом, лактоферином та магнієм.'
+          : 'Помірна доза не обвалює мідь (критично при DBH!). Не поєднувати з лактоферином/залізом та магнієм.',
+        badge: stage === 'w4_8' ? (gates.copperNormal ? '2 капс. підтверджено' : 'Умова Т5–Т8: 1 капс.') : null,
+        isCondition: stage === 'w4_8',
+        isUnlocked: gates.copperNormal,
+      });
+
+      if (stage === 'w3' || stage === 'w4_8') {
+        items.push({
+          id: 'artichoke',
+          slot: 'lunch',
+          name: gates.ultrasoundClear
+            ? 'Екстракт артишоку'
+            : 'Екстракт артишоку [ЗАБЛОКОВАНО: потрібне УЗД ОЧП]',
+          dose: '1 таблетка (300–500 мг) 1 раз на день',
+          rules: 'Під час обіду.',
+          goal: 'М’який жовчогінний запуск для виведення кон’югованих естрогенів і зниження навантаження на печінку (ГСПГ 163).',
+          duration: stage === 'w3'
+            ? '1 місяць (Т3–Т6)'
+            : 'Завершити 1-місячний курс наприкінці 6-го тижня',
+          warning: 'Вводити ЛИШЕ після УЗД ОЧП, переконавшись, що немає великих каменів у жовчному міхурі!',
+          badge: gates.ultrasoundClear ? (stage === 'w3' ? 'Умова виконана • Нове' : 'До кінця 6-го тижня') : 'Потрібне УЗД ОЧП',
+          isCondition: true,
+          isUnlocked: gates.ultrasoundClear,
+        });
+      }
+
+      if (stage === 'w4_8') {
+        items.push({
+          id: 'broccomax',
+          slot: 'lunch',
+          name: gates.sulfurTolerated
+            ? 'BroccoMax (екстракт насіння броколі з мірозиназою) — з 9-го тижня'
+            : 'BroccoMax (сульфорафан) — ТІЛЬКИ з 9-го тижня за умовою',
+          dose: '1 капсула (~30 мг)',
+          rules: 'Суворо під час обіду з їжею, починаючи з 9-го тижня (після 8-тижневого базового відновлення).',
+          goal: 'Активація захисного шляху детоксу естрогенів та антиоксидантних ферментів (Nrf2) для профілактики кіст/міом.',
+          duration: '3 місяці (Т9–Т20)',
+          warning: 'Вводити з 9-го тижня ЛИШЕ за відсутності реакції на сірку/таурин та на тлі вже пройденого курсу селену!',
+          badge: gates.sulfurTolerated ? 'Готово до старту з Т9' : 'Старт з 9-го тижня',
+          isCondition: true,
+          isUnlocked: gates.sulfurTolerated,
+        });
+      }
+
+      items.push({
+        id: 'flax_mucilage',
+        slot: 'after_meal_2h',
+        name: 'Слиз льону (ОБОВ’ЯЗКОВО БЕЗ НАСІННЯ)',
+        dose: '100–150 мл',
+        rules: 'Не раніше ніж через 2 год після прийому їжі та будь-яких добавок!',
+        goal: 'Обволікаючий захист і загоєння слизової стравоходу, шлунка та кишківника.',
+        duration: '8 тижнів (Т1–Т8)',
+        warning: 'Якщо випити раніше ніж через 2 год, слиз льону адсорбує (зв’яже) добавки й не дасть їм засвоїтися!',
+        badge: null,
+      });
+
+      items.push({
+        id: 'enzymes_dinner',
+        slot: 'dinner',
+        name: 'Enzymedica Digest Basic',
+        dose: '1 капсула',
+        rules: 'З першим шматком (ложкою) їжі — виключно під щільну вечерю.',
+        goal: 'Легке вечірнє травлення без навантаження перед нічним детоксом печінки.',
+        duration: '2 місяці (8 тижнів)',
+        warning: 'Якщо вечеря легка (наприклад, овочевий суп-пюре без щільного білка) — можна пропустити.',
+        badge: null,
+      });
+
+      if (stage === 'w3' || stage === 'w4_8') {
+        items.push({
+          id: 'cdg',
+          slot: 'dinner',
+          name: 'Кальцію D-глюкарат (CDG)',
+          dose: '500 мг 1 раз на день',
+          rules: 'Під час ранньої вечері (до 19:00).',
+          goal: 'Блокування ферменту бета-глюкуронідази в кишківнику, щоб відпрацьовані естрогени не всмоктувалися назад у кров.',
+          duration: '3 місяці (з 3-го тижня)',
+          warning: 'Обов’язково стежити, щоб протягом дня було достатньо води та регулярний щоденний стілець! Інтервал 3–4 год із залізом.',
+          badge: stage === 'w3' ? 'Нове (Старт)' : null,
+        });
+      }
+
+      if (stage === 'w1' || stage === 'w2') {
+        items.push({
+          id: 'lactoferrin',
+          slot: 'dinner',
+          name: 'Лактоферин',
+          dose: '250 мг/день (напр., 2 капс. по 125 мг)',
+          rules: 'Під час ранньої вечері (до 19:00).',
+          goal: 'Зниження системного запалення (СРБ 3,578 → < 1,0) та м’яка регуляція обміну заліза і мікробіому.',
+          duration: '1–2 місяці (до підтвердження СРБ < 1,0 мг/л)',
+          warning: stage === 'w2'
+            ? 'Приймати окремо від обіднього цинку! Наприкінці 2-го тижня здати СРБ, Гомоцистеїн, Мідь/Церулоплазмін та пройти УЗД ОЧП.'
+            : 'Приймати окремо від обіднього цинку!',
+          badge: null,
+        });
+      } else {
+        items.push({
+          id: 'lactoferrin',
+          slot: 'dinner',
+          name: gates.crpLow
+            ? 'Лактоферин — МОЖНА ВІДМІНЯТИ (СРБ < 1,0 підтверджено)'
+            : 'Лактоферин (продовжуємо, бо СРБ ще ≥ 1,0 або не підтверджено)',
+          dose: '250 мг/день',
+          rules: 'Під час вечері (до 19:00), окремо від цинку та заліза.',
+          goal: 'Завершення протизапального курсу перед стартом заліза.',
+          duration: 'До моменту СРБ < 1,0 мг/л',
+          warning: 'Якщо СРБ < 1,0 і введено ліпосомальне залізо — лактоферин скасовуємо.',
+          badge: gates.crpLow ? 'Скасовується при старті заліза' : 'Активно до СРБ < 1,0',
+          isCondition: true,
+          isUnlocked: gates.crpLow,
+        });
+      }
+
+      items.push({
+        id: 'magnesium_night',
+        slot: 'bedtime',
+        name: 'Магній гліцинат / бісгліцинат або малат',
+        dose: stage === 'w1' || stage === 'w2'
+          ? '200 мг елементарного магнію (відняти дозування від ранкового треонату)'
+          : '200 мг елементарного магнію',
+        rules: 'Строго ввечері (після вечері або за 30–60 хв до сну).',
+        goal: 'Заспокоєння нервової системи, глибокий сон до 22:30 та підтримка ферменту COMT.',
+        duration: '3 місяці і тривало',
+        warning: 'Витримувати інтервал із залізом та цинком.',
+        badge: null,
+      });
+
+      return items;
+    }
+
+    const COURSE_MATRIX = [
+      {
+        id: 1,
+        name: 'Слиз льону (без насіння)',
+        dose: '100–150 мл',
+        duration: '8 тижнів',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'До 8 тижнів для підтримки й загоєння слизової ШКТ. Строго через 2+ год після їжі/добавок.',
+      },
+      {
+        id: 2,
+        name: 'Цинк-L-карнозин',
+        dose: '75 мг у 2 капс. (або 1 капс.)',
+        duration: '8 тижнів',
+        weeks: ['active', 'active', 'active', 'active', 'cond', 'cond', 'cond', 'cond', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Тижні 5–8 (2-й місяць): знизити до 1 капс. на день (8 мг цинку) або залишити 2 капс., але ТІЛЬКИ якщо аналіз міді/церулоплазміну на 2-му тижні в середині норми.',
+      },
+      {
+        id: 3,
+        name: 'L-глутамін (опціонально)',
+        dose: '2 г/день',
+        duration: '6 тижнів',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'За відсутності тривоги, головного болю, роїння думок чи проблем зі сном. Завершується наприкінці 6-го тижня.',
+      },
+      {
+        id: 4,
+        name: 'Комплекс амінокислот EAA',
+        dose: '5 г 1 р/д',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Чистий порошок без сукралози. До вирівнювання білка раціону (75+) та трансферину (225).',
+      },
+      {
+        id: 5,
+        name: 'Enzymedica Digest Basic',
+        dose: '1 капс. з щільною їжею',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Покращення засвоєння білка та бобових без бродіння. Не вживати під легкі перекуси.',
+      },
+      {
+        id: 6,
+        name: 'Таурин',
+        dose: '250 мг → 500 мг',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: '1-й тиждень стартуємо з 250 мг перед обідом (контроль тиску DBH та сірки), з 2-го тижня — 500 мг для розрідження жовчі та Фази II печінки.',
+      },
+      {
+        id: 7,
+        name: 'Соняшниковий лецитин',
+        dose: '1200 мг → 2400 мг/добу',
+        duration: '3 місяці і тривало',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active'],
+        notes: 'Перші 5–7 днів 1 капс. (1200 мг), далі 2 капс./добу (2400 мг). Продовжується і після 8-го тижня.',
+      },
+      {
+        id: 8,
+        name: 'TRI B12 + CGN Folinic Acid',
+        dose: 'до 21 краплі + 1 крапля',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Т1: 7 кр. B12; Т2: 14 кр. B12 + 1 кр. Folinic Acid; Т3+: до 21 кр. Через 2 міс. контроль віт. B12 та гомоцистеїну (ціль 5–7 мкмоль/л).',
+      },
+      {
+        id: 9,
+        name: 'KAL Methyl Folate',
+        dose: '1/4 таблетки (100 мкг)',
+        duration: '6 тижнів',
+        weeks: ['off', 'off', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Вводити метилфолат ТІЛЬКИ після отримання свіжого Гомоцистеїну наприкінці 2-го тижня — і лише якщо гомоцистеїн виявиться > 7 мкмоль/л.',
+      },
+      {
+        id: 10,
+        name: 'Магній (гліцинат / малат)',
+        dose: '200 мг елементарного',
+        duration: '3 місяці і тривало',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active'],
+        notes: 'Строго перед сном (у Т1–Т2 відняти дозування ранкового треонату); через 3 міс. можна змінити форму магнію.',
+      },
+      {
+        id: 11,
+        name: 'Лактоферин',
+        dose: '250 мг/день (ввечері)',
+        duration: '1–2 місяці',
+        weeks: ['active', 'active', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'До підтвердження СРБ < 1,0 мг/л за свіжим аналізом. Якщо СРБ < 1,0 і введено залізо — лактоферин скасовується.',
+      },
+      {
+        id: 12,
+        name: 'Омега-3 (EPA + DHA)',
+        dose: '1000 мг сумарно/день',
+        duration: '3 місяці (12 тиж.) тривало',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active'],
+        notes: 'Під час основного прийому їжі. Продовжується до 12 тижнів і далі у підтримуючій рутині.',
+      },
+      {
+        id: 13,
+        name: 'Вітамін D3 + K2 (MK-7)',
+        dose: '2000 МО + 100 мкг',
+        duration: 'Осінь–зима–березень',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active'],
+        notes: 'Вранці під час жирового сніданку до кінця березня включно (за поточного D3 = 41,3 вищі дози не потрібні).',
+      },
+      {
+        id: 14,
+        name: 'Ацерола (Swanson)',
+        dose: '2 капс. (250 мг віт. С)',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Натуральний вітамін С як ключовий кофактор DBH, підтримка наднирників та засвоєння заліза.',
+      },
+      {
+        id: 15,
+        name: 'Екстракт артишоку',
+        dose: '300–500 мг в обід',
+        duration: '1 місяць (4 тиж.)',
+        weeks: ['off', 'off', 'cond', 'cond', 'cond', 'cond', 'off', 'off', 'off', 'off', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'Старт з 3-го тижня ЛИШЕ після УЗД ОЧП (переконавшись, що немає великих каменів у жовчному міхурі). Завершується наприкінці 6-го тижня.',
+      },
+      {
+        id: 16,
+        name: 'L-Селенометіонін',
+        dose: '100 мкг',
+        duration: '1 міс. + перерва 1 міс.',
+        weeks: ['off', 'off', 'active', 'active', 'active', 'active', 'pause', 'pause', 'pause', 'pause', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'З 3-го тижня (1 міс., Т3–Т6), далі ОБОВ’ЯЗКОВА перерва 1 міс.! Без йоду! Підтримує конверсію Т4 → Т3 (ІПК 0,27 → >0,33).',
+      },
+      {
+        id: 17,
+        name: 'Кальцію D-глюкарат (CDG)',
+        dose: '500 мг/добу',
+        duration: '3 місяці',
+        weeks: ['off', 'off', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active', 'active'],
+        notes: 'З 3-го тижня 500 мг під час вечері. Слідкувати, щоб було достатньо води та регулярний щоденний стілець.',
+      },
+      {
+        id: 18,
+        name: 'Ліпосомальне залізо',
+        dose: '30 мг елементарного/день',
+        duration: '2 місяці (8 тиж.)',
+        weeks: ['off', 'off', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'off', 'off', 'off', 'off', 'off'],
+        notes: 'З 3-го тижня ЛИШЕ при СРБ < 1,0! На час прийому заліза виключаємо ранковий Магній L-треонат. Інтервал 3–4 год із Zn, Mg, CDG, кавою/чаєм.',
+      },
+      {
+        id: 19,
+        name: 'BroccoMax (сульфорафан)',
+        dose: '1 капс. (~30 мг)',
+        duration: '3 місяці (з Т9)',
+        weeks: ['off', 'off', 'off', 'off', 'off', 'off', 'off', 'off', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond', 'cond'],
+        notes: 'З 9-го тижня ЛИШЕ якщо немає реакції на сірку/таурин, уже пройдено курс селену та відбулось базове відновлення за 8-тижневим протоколом.',
+      },
+    ];
+
+    const LAB_SYSTEMS = [
+      {
+        id: 'thyroid',
+        title: 'Щитоподібна залоза та конверсія Т4 → Т3',
+        summary: 'Антитіла впали майже в 9 разів, але клітинам зараз бракує активного гормону Т3 (ІПК 0,27 при нормі > 0,33) через низький селен, залізо та білок.',
+        markers: [
+          { name: 'АТ-ТПО', current: '41,3 МО/мл', optimal: '< 10 МО/мл', status: 'improving', note: 'Було 368 (2023) → 51,5 (2025) → 41,3 (11.2026)' },
+          { name: 'Індекс конверсії (ІПК = вТ3/вТ4)', current: '0,27', optimal: '> 0,33', status: 'low', note: 'вТ3 3,62 пмоль/л (2,36 пг/мл) / вТ4 13,54 пмоль/л' },
+          { name: 'ТТГ', current: '0,516 мкМО/мл', optimal: '0,5–2,0', status: 'ok', note: 'Біля нижньої межі норми, об’єм залози 8,5 см³' },
+          { name: 'Селен у крові', current: '98,1 мкг/л', optimal: '120–160 мкг/л', status: 'low', note: 'Біля нижньої межі референсу (90–230) — гальмує дейодинази' },
+        ],
+        explanation: 'У тілі Т4 — це «заготовка» (неактивний прогормон), а реальну енергію, тепло в кінцівках, ясну голову та гормональний баланс дає активний Т3. Щоб печінка та клітини перетворювали Т4 у Т3, ферментам-дейодиназам потрібні селен, залізо, білок і регулярне харчування без тривалих голодних пауз. Цей стан м’яко відновлюється без замісних гормонів.',
+      },
+      {
+        id: 'iron_b12',
+        title: 'Залізо, B12, амінокислоти та запальний фон (СРБ)',
+        summary: 'Глибокий тканинний дефіцит заліза (феритин 18,2) і B12 (182) маскується нормальним гемоглобіном, а підвищений СРБ (3,578) вимагає спершу зняти запалення.',
+        markers: [
+          { name: 'Феритин', current: '18,2 нг/мл', optimal: '60–90 нг/мл', status: 'low', note: 'Критично низьке депо заліза' },
+          { name: 'Сироваткове залізо / Насичення трансф.', current: '7,264 / 12,2%', optimal: '> 20 / 30–40%', status: 'low', note: 'Трансферин знизився з 238 до 225 мг/дл' },
+          { name: 'Вітамін B12', current: '182 пг/мл', optimal: '500–800 пг/мл', status: 'low', note: 'Нижче нижньої межі референсу (187–883)' },
+          { name: 'Загальний білок', current: '72,3 г/л', optimal: '75–80 г/л', status: 'low', note: 'Дефіцит 6 амінокислот: валін, ізолейцин, гістидин, пролін, аспарагін, таурин' },
+          { name: 'С-реактивний білок (СРБ)', current: '3,578 мг/л', optimal: '< 1,0 мг/л (ідеал < 0,5)', status: 'high', note: 'Ворота для заліза: поки СРБ ≥ 1,0, залізо не вводимо!' },
+        ],
+        explanation: 'Чому гемоглобін (126 г/л) та MCV (89,8) виглядають «нормальними»? Два дефіцити маскують одне одного: брак заліза зменшує еритроцити, а брак B12 — збільшує. Чому не можна пити залізо одразу: при підвищеному СРБ організм блокує всмоктування заліза, щоб не годувати бактерії, і залізо може посилити запалення. Спершу готуємо ґрунт (B12, EAA, лактоферин, слизова), перевіряємо свіжий СРБ < 1,0 і тоді запускаємо ліпосомальне залізо.',
+      },
+      {
+        id: 'gut_alp',
+        title: 'Кишковий бар’єр і Лужна фосфатаза (ЛФ = 40)',
+        summary: 'Низька лужна фосфатаза вказує на прихований внутрішньоклітинний дефіцит цинку, порушення транспорту B6 у клітину та потребу загоїти слизову.',
+        markers: [
+          { name: 'Лужна фосфатаза (ЛФ)', current: '40 Од/л', optimal: '60–100 Од/л', status: 'low', note: 'Маркер клітинного цинку та захисту слизової кишківника' },
+          { name: 'Вітамін B6 у крові', current: '62,5 мкг/л', optimal: 'У межах норми (не завищений)', status: 'high', note: 'Накопичується в крові, бо низька ЛФ не переносить його в клітину' },
+          { name: 'Цинк у сироватці', current: '13,03', optimal: 'Клітинний дефіцит за ЛФ', status: 'ok', note: 'Сироватка не показує реальний рівень цинку всередині клітин' },
+          { name: 'Мазок за шкалою Ньюджента', current: '6 балів', optimal: '0–3 бали', status: 'low', note: 'Сигнал про потребу м’якої підтримки кишкового та вагінального мікробіому' },
+        ],
+        explanation: 'Лужна фосфатаза будується з цинку, магнію та цистеїну. Її низький рівень (40) разом із дефіцитом проліну (амінокислоти для регенерації тканин) пояснює, чому слизова шлунка й кишківника потребує загоєння (Цинк-L-карнозин, слиз льону, L-глутамін), а будь-які добавки з неактивним піридоксином (B6) зараз протипоказані.',
+      },
+      {
+        id: 'hormones_liver',
+        title: 'Гормони, груди, матка, печінка та інсулін',
+        summary: 'Кісти МЗ (BI-RADS 2), міома 5–8 мм та поліп пов’язані не з надлишком естрадіолу, а з уповільненим виведенням естрогенів печінкою та інсуліновою напругою.',
+        markers: [
+          { name: 'ГСПГ (SHBG)', current: '163 нмоль/л', optimal: '< 90 нмоль/л', status: 'high', note: 'Маркер навантаження на печінку при виведенні естрогенів та ксеноестрогенів' },
+          { name: 'Естрадіол (1-ша фаза)', current: '36,0 пг/мл', optimal: 'Невисокий (відносне домінування)', status: 'ok', note: 'Проблема саме в детоксі метаболітів, а не в синтезі' },
+          { name: 'ЛГ / ФСГ співвідношення', current: '2,23 (10,61 / 4,76)', optimal: '1,5–2,0', status: 'high', note: 'Підвищений ЛГ стимулюється інсуліновими коливаннями' },
+          { name: 'HOMA-B / Глюкоза / HbA1c', current: '135,9% / 4,42 / 5,10%', optimal: 'HOMA-B < 100%', status: 'high', note: 'Підшлункова працює з підвищеним викидом інсуліну для утримання глюкози' },
+          { name: 'Прогестерон (2-га фаза)', current: '8,70', optimal: 'Верхня третина норми', status: 'low', note: 'Овуляція є, але прогестерону замало для балансування естрогенів' },
+          { name: 'ЛПНП / ДГЕА-С / Заг. тестостерон', current: '100,6 / 444 / 62,46', optimal: 'Потребує оцінки вільного Т', status: 'ok', note: 'Високий ГСПГ міцно зв’язує тестостерон — варто перевірити вільну фракцію' },
+        ],
+        explanation: 'Печінці важко утилізувати естрогени без таурину (текучість жовчі, Фаза II), заліза (Фаза I), B12 (метилювання) та активного Т3 (енергія печінки). А інсулінові гойдалки через пропуски сніданку та фрукти натще стимулюють ЛГ і ріст гормоночутливих тканин (кіст, міоми, аденоміозу).',
+      },
+      {
+        id: 'genetics',
+        title: 'Індивідуальні особливості та ферменти (CYP1A2, DBH, COMT)',
+        summary: 'Чутливість до кави, схильність до низького тиску, мерзлякуватості та реакції на стимулятори визначають м’який темп протоколу без мегадоз.',
+        markers: [
+          { name: 'CYP1A2 (метаболізм кофеїну)', current: 'Повільний тип', optimal: 'Відмова від стимуляторів', status: 'low', note: 'Кава виснажує наднирники замість реальної бадьорості' },
+          { name: 'Фермент DBH (дофамін → норадреналін)', current: 'Знижена активність', optimal: 'Кофактори: Віт. С + Мідь', status: 'low', note: 'Низький тиск, холодні руки, «важко почати справу»; цинк контролюємо по міді!' },
+          { name: 'Профіль COMT (імовірно A/G)', current: 'Проміжний варіант', optimal: 'М’яке метилювання + Магній', status: 'ok', note: 'Уникаємо мегадоз метильних вітамінів, вводимо поступово' },
+          { name: 'Переносимість сірки', current: 'Добра (сірководневі ванни)', optimal: 'Плавне введення всередину', status: 'ok', note: 'Таурин (250→500 мг) та BroccoMax (з Т9) вводимо поступово з їжею' },
+        ],
+        explanation: 'Твій організм не любить різких втручань і жорстких чисток. Саме тому ми стартуємо з малих доз (таурин 250 мг, лецитин 1 капс., B12 по 7 крапель) і контролюємо баланс цинку та міді для підтримки ферменту DBH.',
+      },
+    ];
+
+    // =========================================================================
+    // 2. СТАН ДОДАТКУ ТА ЗБЕРЕЖЕННЯ З БЕЗПЕЧНИМ ФОЛБЕКОМ ДЛЯ IPAD / OFFLINE
+    // =========================================================================
+
+    const MEMORY_STORAGE = {};
+
+    function loadStorage(key, fallback) {
+      try {
+        if (window.localStorage) {
+          const raw = window.localStorage.getItem(key);
+          if (raw !== null) return JSON.parse(raw);
+        }
+      } catch (e) {}
+      return Object.prototype.hasOwnProperty.call(MEMORY_STORAGE, key)
+        ? MEMORY_STORAGE[key]
+        : fallback;
+    }
+
+    function saveStorage(key, value) {
+      MEMORY_STORAGE[key] = value;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        }
+      } catch (e) {}
+    }
+
+    const state = {
+      activeTab: 'overview',
+      selectedStage: 'w1',
+      scheduleSearch: '',
+      scheduleFilter: 'all',
+      expandedItemId: null,
+      openLabId: 'thyroid',
+      selectedCourseId: null,
+      selectedCourseWeek: null,
+      openMealExamples: { breakfast: false, lunch: false },
+      gates: loadStorage('fn_navigator_gates_v1', INITIAL_GATES),
+      checkedItems: loadStorage('fn_navigator_checks_v1', {}),
+      checkedTests: loadStorage('fn_navigator_tests_v1', {}),
+      checkedHabits: loadStorage('fn_navigator_habits_v1', {}),
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStatusBadge(status) {
+      const map = {
+        improving: { cls: 'pill pill-sage', label: 'Чудова динаміка' },
+        ok: { cls: 'pill pill-neutral', label: 'Стабільно / Увага' },
+        low: { cls: 'pill pill-amber', label: 'Нижче оптимуму' },
+        high: { cls: 'pill pill-terra', label: 'Вище оптимуму' },
+      };
+      const item = map[status] || map.ok;
+      return `<span class="${item.cls}">${item.label}</span>`;
+    }
+
+    // =========================================================================
+    // 3. РЕНДЕР НАВІГАЦІЇ
+    // =========================================================================
+
+    function renderChrome() {
+      const unlockedGatesCount = Object.values(state.gates).filter(Boolean).length;
+      const desktopNav = document.getElementById('desktop-nav');
+      if (desktopNav) {
+        desktopNav.innerHTML = NAV_ITEMS.map((item) => {
+          const isActive = state.activeTab === item.id;
+          return `
+            <button
+              type="button"
+              data-tab="${item.id}"
+              class="nav-btn sidebar-nav-btn ${isActive ? 'is-active' : ''}"
+            >
+              <span style="display: inline-flex; align-items: center; gap: 0.7rem;">
+                <span style="color: ${isActive ? '#E2C089' : '#5A5F57'}; display: inline-flex;">${iconHtml(item.icon)}</span>
+                <span>${item.label}</span>
+              </span>
+              ${
+                item.id === 'overview' && unlockedGatesCount > 0
+                  ? `<span class="pill ${isActive ? 'pill-dark' : 'pill-neutral'}" style="${isActive ? 'background: rgba(255,255,255,0.16); border-color: transparent;' : ''}">${unlockedGatesCount}/5</span>`
+                  : ''
+              }
+            </button>
+          `;
+        }).join('');
+      }
+
+      const capsuleNav = document.getElementById('capsule-nav');
+      if (capsuleNav) {
+        capsuleNav.innerHTML = NAV_ITEMS.map((item) => {
+          const isActive = state.activeTab === item.id;
+          return `
+            <button
+              type="button"
+              data-tab="${item.id}"
+              aria-label="${item.shortLabel}"
+              class="nav-btn capsule-btn ${isActive ? 'is-active' : ''}"
+            >
+              <span style="color: ${isActive ? '#E2C089' : '#5A5F57'}; display: inline-flex;">${iconHtml(item.icon)}</span>
+              <span class="capsule-label">${item.shortLabel}</span>
+            </button>
+          `;
+        }).join('');
+
+        const activeBtn = capsuleNav.querySelector('.capsule-btn.is-active');
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+          activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      }
+    }
+
+    // =========================================================================
+    // 4. РЕНДЕР ВКЛАДОК ОСНОВНОГО КОНТЕНТУ
+    // =========================================================================
+
+    function renderOverview() {
+      const unlockedGatesCount = Object.values(state.gates).filter(Boolean).length;
+
+      const gatesHtml = GATE_ITEMS.map((gate) => {
+        const isChecked = !!state.gates[gate.id];
+        return `
+          <div
+            data-gate-id="${gate.id}"
+            class="gate-card p-4"
+            style="cursor: pointer; border-radius: 1rem; border: 1px solid ${isChecked ? '#CDAE74' : '#E0D7C3'}; background-color: ${isChecked ? 'rgba(238, 230, 211, 0.88)' : 'rgba(251, 248, 241, 0.78)'}; display: flex; align-items: flex-start; gap: 0.875rem; transition: all 0.2s ease;"
+          >
+            <div style="padding-top: 2px; flex-shrink: 0;">
+              ${
+                isChecked
+                  ? `<div style="width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; background: #1E2B24; color: #F7F2E9; display: flex; align-items: center; justify-content: center;">${iconHtml('check')}</div>`
+                  : `<div style="width: 1.5rem; height: 1.5rem; border-radius: 0.5rem; border: 2px solid #C5BBA4; background: #F7F2E9;"></div>`
+              }
+            </div>
+            <div class="stack-1-5" style="flex: 1;">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                <span class="font-semibold text-sm text-ink">${gate.title}</span>
+                <span class="pill ${isChecked ? 'pill-dark' : 'pill-neutral'}">
+                  ${iconHtml(isChecked ? 'unlock' : 'lock', 'sm')}
+                  <span>${isChecked ? 'Розблоковано' : 'Очікує підтвердження'}</span>
+                </span>
+              </div>
+              <p class="text-xs text-body leading-relaxed">
+                ${isChecked ? gate.unlocks : gate.lockedHint}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-6">
+          <div class="bg-hero p-6 sm-p-8">
+            <div class="hero-glow-1"></div>
+            <div class="hero-glow-2"></div>
+            <div class="stack-3" style="max-width: 48rem; position: relative; z-index: 1;">
+              <div class="pill" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.16); color: #EED9BA;">
+                ${iconHtml('sparkles', 'sm')}
+                <span>Твій організм уже показує чудову здатність до відновлення</span>
+              </div>
+              <h2 class="text-2xl font-bold" style="color: #F7F2E9;">
+                Навігатор відновлення без перевантаження
+              </h2>
+              <p class="text-sm leading-relaxed" style="color: #DDD5C9;">
+                Твоє тіло вдячно реагує на дбайливу турботу. Поточні відхилення — не вирок, а підказка, де саме зараз бракує будівельного матеріалу (білка, заліза, B12, цинку й селену). Рухаємося поетапно: спершу наповнюємо ресурс і загоюємо слизову, а потім підключаємо глибший детокс естрогенів.
+              </p>
+              <div style="padding-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+                <button type="button" data-goto-tab="schedule" class="goto-tab-btn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; border-radius: 9999px; background: #F7F2E9; color: #1E2B24; font-weight: 600; font-size: 0.875rem; box-shadow: 0 2px 8px rgba(0,0,0,0.12);">
+                  ${iconHtml('calendar-check')}
+                  <span>Перейти до розкладу дня</span>
+                </button>
+                <button type="button" data-goto-tab="labs" class="goto-tab-btn" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1rem; border-radius: 9999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #F7F2E9; font-weight: 500; font-size: 0.875rem;">
+                  Розбір моїх аналізів
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <section class="stack-3">
+            <h3 class="text-base font-bold text-ink" style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="color: #3A5A47; display: inline-flex;">${iconHtml('trending-up', 'lg')}</span>
+              <span>Твої вже досягнуті перемоги (динаміка аналізів та УЗД)</span>
+            </h3>
+            <div class="grid-cols-1-md-3">
+              <div class="card-surface p-5 stack-2">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <span class="mono-label text-muted">Аутоімунний фон</span>
+                  <span class="pill pill-sage">Зниження у ~9 разів</span>
+                </div>
+                <div class="text-2xl font-bold text-ink">
+                  АТ-ТПО: 41,3 <span class="text-sm font-medium text-muted">МО/мл</span>
+                </div>
+                <p class="text-xs text-body leading-relaxed">
+                  <strong>368</strong> (2023) → <strong>51,5</strong> (2025) → <strong>54,9</strong> (08.2026) → <strong>41,3</strong> (11.2026). Потужне заспокоєння аутоімунної активності.
+                </p>
+              </div>
+
+              <div class="card-surface p-5 stack-2">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <span class="mono-label text-muted">Молочні залози</span>
+                  <span class="pill pill-terra">Покращення категорії</span>
+                </div>
+                <div class="text-2xl font-bold text-ink">BI-RADS 3 → BI-RADS 2</div>
+                <p class="text-xs text-body leading-relaxed">
+                  Права молочна залоза перейшла у доброякісну категорію <strong>BI-RADS 2</strong> (05.2026) — підтвердження, що тканини реагують на підтримку.
+                </p>
+              </div>
+
+              <div class="card-surface p-5 stack-2">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                  <span class="mono-label text-muted">Щитоподібна залоза</span>
+                  <span class="pill pill-amber">+15% ресурсу</span>
+                </div>
+                <div class="text-2xl font-bold text-ink">
+                  Вільний Т4: 13,54 <span class="text-sm font-medium text-muted">пмоль/л</span>
+                </div>
+                <p class="text-xs text-body leading-relaxed">
+                  Рівень вільного Т4 зріс із <strong>11,78</strong> до <strong>13,54 пмоль/л</strong>. Наступний крок — допомогти йому переходити в активний Т3.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6 stack-4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid #DDD3BE;">
+              <div>
+                <h3 class="text-base font-bold text-ink" style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="color: #3A5A47; display: inline-flex;">${iconHtml('sliders-horizontal', 'lg')}</span>
+                  <span>Ворота безпеки та розблокування етапів</span>
+                </h3>
+                <p class="text-xs text-muted" style="margin-top: 0.25rem;">
+                  Відмічай отримані результати аналізів та УЗД — кабінет автоматично оновить підказки та допуски у «Моєму розкладі».
+                </p>
+              </div>
+              <span class="pill pill-neutral">Активовано умов: ${unlockedGatesCount} з 5</span>
+            </div>
+            <div class="stack-3">${gatesHtml}</div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6" style="background-color: rgba(251, 235, 219, 0.78); border-color: #E4CFC1;">
+            <div style="display: flex; align-items: flex-start; gap: 0.75rem;">
+              <div style="width: 2.5rem; height: 2.5rem; border-radius: 1rem; background: #E9D1C3; color: #6F3E31; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                ${iconHtml('shield-alert', 'lg')}
+              </div>
+              <div class="stack-2">
+                <h3 class="text-base font-bold" style="color: #5A3126;">
+                  Чому антипаразитарна програма зараз поставлена на паузу?
+                </h3>
+                <p class="text-xs leading-relaxed" style="color: #5C463B;">
+                  В інтегративній медицині діє суворе правило безпеки: <strong>антипаразитарний етап ніколи не проводиться в момент виснаження ресурсів</strong>. Під час чистки в кишківнику виділяються токсини, які мають знешкодити печінка й кишкова лужна фосфатаза.
+                </p>
+                <p class="text-xs leading-relaxed" style="color: #5C463B;">
+                  Коли <strong>лужна фосфатаза становить 40 Од/л</strong> (при оптимумі 60–100), <strong>феритин — 18,2</strong>, а загальний білок і 6 амінокислот знижені, активна чистка забере останні сили, посилить слабкість, падіння тиску та навантаження на щитоподібну залозу. Антипаразитарна робота — це наступний крок програми <strong>5R</strong>, який ми спокійно проведемо ПІСЛЯ наповнення організму ресурсом і загоєння слизової.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSchedule() {
+      const stageSchedule = getScheduleForStage(state.selectedStage, state.gates);
+      const q = state.scheduleSearch.toLowerCase();
+
+      const filteredSchedule = stageSchedule.filter((item) => {
+        const matchesSearch =
+          item.name.toLowerCase().includes(q) ||
+          item.goal.toLowerCase().includes(q) ||
+          item.rules.toLowerCase().includes(q);
+        if (!matchesSearch) return false;
+        if (state.scheduleFilter === 'food') return ['breakfast', 'lunch', 'dinner'].includes(item.slot);
+        if (state.scheduleFilter === 'fasting') return !['breakfast', 'lunch', 'dinner'].includes(item.slot);
+        if (state.scheduleFilter === 'condition') return !!item.isCondition;
+        return true;
+      });
+
+      const total = stageSchedule.length;
+      const completed = stageSchedule.filter((i) => state.checkedItems[`${state.selectedStage}_${i.id}`]).length;
+      const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      const stageButtonsHtml = STAGES_META.map((st) => {
+        const active = state.selectedStage === st.id;
+        return `
+          <button
+            type="button"
+            data-stage="${st.id}"
+            class="stage-btn p-3"
+            style="border-radius: 1rem; border: 1px solid ${active ? '#CDAE74' : '#E0D7C3'}; background-color: ${active ? '#F2E5D0' : 'rgba(251, 248, 241, 0.78)'}; color: #1E2B24; text-align: left; transition: all 0.2s ease;"
+          >
+            <div class="font-bold text-sm">${st.label}</div>
+            <div class="text-xs" style="margin-top: 2px; color: ${active ? '#6E532F' : '#5A5F57'};">${st.sub}</div>
+          </button>
+        `;
+      }).join('');
+
+      const filterButtonsHtml = [
+        { id: 'all', label: 'Усі' },
+        { id: 'food', label: 'З їжею' },
+        { id: 'fasting', label: 'Натще / Окремо' },
+        { id: 'condition', label: 'З умовою' },
+      ].map((f) => {
+        const active = state.scheduleFilter === f.id;
+        return `
+          <button
+            type="button"
+            data-filter="${f.id}"
+            class="filter-btn"
+            style="padding: 0.48rem 0.9rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; border: 1px solid ${active ? '#1E2B24' : '#DDD3BE'}; background-color: ${active ? '#1E2B24' : 'rgba(251, 248, 241, 0.78)'}; color: ${active ? '#F7F2E9' : '#3E463F'};"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      const slotsHtml = TIME_SLOTS.map((slot) => {
+        const slotItems = filteredSchedule.filter((i) => i.slot === slot.id);
+        if (slotItems.length === 0) return '';
+
+        const itemsHtml = slotItems.map((item) => {
+          const itemKey = `${state.selectedStage}_${item.id}`;
+          const isDone = !!state.checkedItems[itemKey];
+          const isExpanded = state.expandedItemId === itemKey;
+          const isLockedCondition = item.isCondition && !item.isUnlocked;
+
+          return `
+            <div class="p-4 sm-px-5" style="background-color: ${isDone ? 'rgba(241, 234, 218, 0.45)' : isLockedCondition ? 'rgba(243, 236, 221, 0.65)' : 'transparent'}; border-top: 1px solid #E3DAC4;">
+              <div style="display: flex; align-items: flex-start; gap: 0.85rem;">
+                <button
+                  type="button"
+                  data-check-item="${item.id}"
+                  aria-label="Відмітити прийом"
+                  class="check-item-btn"
+                  style="margin-top: 2px; flex-shrink: 0; color: ${isDone ? '#1E2B24' : '#BFB59C'};"
+                >
+                  ${iconHtml(isDone ? 'check-circle-2' : 'circle', 'xl')}
+                </button>
+
+                <div class="stack-1-5" style="flex: 1; min-width: 0;">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;">
+                      <span class="font-bold text-sm" style="${isDone ? 'text-decoration: line-through; color: #7A7D70;' : 'color: #1E2B24;'}">
+                        ${item.name}
+                      </span>
+                      ${
+                        item.badge
+                          ? `<span class="pill ${isLockedCondition ? 'pill-amber' : 'pill-sage'}">${item.badge}</span>`
+                          : ''
+                      }
+                    </div>
+
+                    <span class="pill" style="background-color: #FBF8F1; border-color: #DDD3BE; color: #1E2B24; font-weight: 700;">
+                      ${item.dose}
+                    </span>
+                  </div>
+
+                  <p class="text-xs text-body leading-relaxed">
+                    <strong class="text-ink">Як приймати:</strong> ${item.rules}
+                  </p>
+
+                  ${
+                    item.warning
+                      ? `<div style="border-radius: 1rem; padding: 0.625rem; font-size: 0.75rem; display: flex; align-items: flex-start; gap: 0.5rem; background-color: ${isLockedCondition ? 'rgba(243, 230, 200, 0.82)' : 'rgba(251, 235, 219, 0.78)'}; border: 1px solid ${isLockedCondition ? '#E2C89E' : '#E3CEC1'}; color: ${isLockedCondition ? '#6E491B' : '#6B4335'};">
+                          <span style="flex-shrink: 0; margin-top: 1px;">${iconHtml('alert-triangle', 'sm')}</span>
+                          <span>${item.warning}</span>
+                        </div>`
+                      : ''
+                  }
+
+                  <div style="padding-top: 0.25rem;">
+                    <button
+                      type="button"
+                      data-expand-item="${itemKey}"
+                      class="expand-item-btn text-xs font-medium text-warm"
+                      style="display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: underline;"
+                    >
+                      <span>${isExpanded ? 'Згорнути деталі' : 'Ціль у протоколі та тривалість курсу'}</span>
+                      ${iconHtml(isExpanded ? 'chevron-up' : 'chevron-down', 'sm')}
+                    </button>
+
+                    ${
+                      isExpanded
+                        ? `<div class="stack-1-5 text-xs text-body" style="margin-top: 0.5rem; padding: 0.75rem; border-radius: 1rem; background-color: rgba(251, 248, 241, 0.9); border: 1px solid #DDD3BE;">
+                            <p><strong class="text-ink">Ціль та дія в організмі:</strong> ${item.goal}</p>
+                            <p><strong class="text-ink">Тривалість курсу:</strong> ${item.duration}</p>
+                          </div>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="card-surface" style="overflow: hidden;">
+            <div style="background-color: rgba(238, 230, 211, 0.75); padding: 0.75rem 1.15rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.625rem;">
+                <div style="width: 1.75rem; height: 1.75rem; border-radius: 0.75rem; background: #E3DAC4; color: #4D3D2A; display: flex; align-items: center; justify-content: center;">
+                  ${iconHtml(slot.icon)}
+                </div>
+                <h3 class="font-bold text-sm text-ink">${slot.label}</h3>
+              </div>
+              <span class="text-xs font-medium text-muted" style="white-space: nowrap;">
+                ${slotItems.length} ${slotItems.length === 1 ? 'позиція' : slotItems.length < 5 ? 'позиції' : 'позицій'}
+              </span>
+            </div>
+            <div>${itemsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-5">
+          <div class="card-surface p-4 sm-p-5 stack-4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;">
+              <div>
+                <h2 class="text-xl font-bold text-ink">Щоденний розклад прийомів</h2>
+                <p class="text-xs text-muted" style="margin-top: 0.2rem;">
+                  Обери свій поточний тиждень протоколу та відмічай виконані кроки протягом дня
+                </p>
+              </div>
+              <div style="display: flex; align-items: center; gap: 0.75rem; background: rgba(238, 230, 211, 0.85); border: 1px solid #DFD2C0; padding: 0.5rem 0.875rem; border-radius: 1rem;">
+                <div style="text-align: right;">
+                  <div class="text-xs text-muted">Виконано сьогодні</div>
+                  <div class="text-sm font-bold text-ink">${completed} з ${total} (${percent}%)</div>
+                </div>
+                <button
+                  id="reset-day-btn"
+                  type="button"
+                  title="Скинути відмітки за день"
+                  style="padding: 0.5rem; border-radius: 0.75rem; background: #F7F2E9; border: 1px solid #DDD3BE; color: #5A5F57; display: inline-flex;"
+                >
+                  ${iconHtml('rotate-ccw')}
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-2-4">${stageButtonsHtml}</div>
+
+            <div style="background: rgba(238, 230, 211, 0.78); border-radius: 1rem; padding: 0.875rem; border: 1px solid #DDD3BE; display: flex; align-items: flex-start; gap: 0.625rem;">
+              <span style="color: #735838; flex-shrink: 0; margin-top: 2px;">${iconHtml('info')}</span>
+              <div class="text-xs" style="color: #2F3A33;">
+                <span class="font-bold text-ink">${STAGE_DESCRIPTIONS[state.selectedStage].title}: </span>
+                <span>${STAGE_DESCRIPTIONS[state.selectedStage].subtitle}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.25rem; align-items: center;">
+              <div style="position: relative; flex: 1; min-width: 210px;">
+                <span style="position: absolute; left: 0.875rem; top: 50%; transform: translateY(-50%); color: #7A7D70; display: inline-flex;">${iconHtml('search')}</span>
+                <input
+                  id="schedule-search-input"
+                  type="text"
+                  value="${escapeHtml(state.scheduleSearch)}"
+                  placeholder="Пошук добавки, дози або правила..."
+                  style="width: 100%; padding: 0.52rem 1rem 0.52rem 2.25rem; border-radius: 9999px; background: rgba(251, 248, 241, 0.88); border: 1px solid #DDD3BE; font-size: 0.875rem; color: #1E2B24;"
+                />
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.375rem;">${filterButtonsHtml}</div>
+            </div>
+          </div>
+
+          <div class="stack-4">${slotsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderMatrix() {
+      const selectedCourse = state.selectedCourseId
+        ? COURSE_MATRIX.find((c) => c.id === state.selectedCourseId)
+        : null;
+
+      const headersHtml = Array.from({ length: 15 }, (_, idx) => `
+        <th style="padding: 0.75rem 0.35rem; text-align: center; width: 2.3rem;">Т${idx + 1}</th>
+      `).join('');
+
+      const rowsHtml = COURSE_MATRIX.map((row) => {
+        const isSelected = selectedCourse && selectedCourse.id === row.id;
+        const cellsHtml = row.weeks.map((st, wIdx) => {
+          const weekNum = wIdx + 1;
+          if (st === 'active') {
+            return `<td data-course-id="${row.id}" data-week="${weekNum}" class="course-cell" style="cursor: pointer; padding: 0.5rem 0.25rem; text-align: center;"><span title="Т${weekNum}: Активний прийом" style="display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; border-radius: 0.5rem; background: #1E2B24; color: #F7F2E9; font-weight: 700;">•</span></td>`;
+          }
+          if (st === 'cond') {
+            return `<td data-course-id="${row.id}" data-week="${weekNum}" class="course-cell" style="cursor: pointer; padding: 0.5rem 0.25rem; text-align: center;"><span title="Т${weekNum}: За умовою аналізів/УЗД" style="display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; border-radius: 0.5rem; background: #E2C089; color: #4E330B; font-weight: 700; font-size: 0.625rem;">Ум</span></td>`;
+          }
+          if (st === 'pause') {
+            return `<td data-course-id="${row.id}" data-week="${weekNum}" class="course-cell" style="cursor: pointer; padding: 0.5rem 0.25rem; text-align: center;"><span title="Т${weekNum}: Обов’язкова перерва" style="display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; border-radius: 0.5rem; background: #DDE5D9; color: #2E4A3A; font-weight: 700; font-size: 0.625rem;">П</span></td>`;
+          }
+          return `<td data-course-id="${row.id}" data-week="${weekNum}" class="course-cell" style="cursor: pointer; padding: 0.5rem 0.25rem; text-align: center;"><span title="Т${weekNum}: Не приймається" style="display: inline-block; width: 1.55rem; height: 1.55rem; border-radius: 0.5rem; background: rgba(241, 232, 218, 0.75);"></span></td>`;
+        }).join('');
+
+        return `
+          <tr style="background-color: ${isSelected ? 'rgba(242, 229, 210, 0.85)' : 'transparent'};">
+            <td data-course-id="${row.id}" data-week="" class="course-cell font-semibold text-xs text-ink" style="cursor: pointer; padding: 0.65rem 0.75rem; border-right: 1px solid #DDD3BE;">
+              ${row.id}. ${row.name}
+            </td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join('');
+
+      let popupHtml = '';
+      if (selectedCourse) {
+        const weekIndex = state.selectedCourseWeek ? state.selectedCourseWeek - 1 : null;
+        const weekStatus = weekIndex !== null ? selectedCourse.weeks[weekIndex] : null;
+        const weekBadgeMap = {
+          active: { label: `Тиждень Т${state.selectedCourseWeek}: Активний прийом`, cls: 'pill pill-dark' },
+          cond: { label: `Тиждень Т${state.selectedCourseWeek}: За умовою аналізів / УЗД`, cls: 'pill pill-amber' },
+          pause: { label: `Тиждень Т${state.selectedCourseWeek}: Обов’язкова перерва`, cls: 'pill pill-pause' },
+          off: { label: `Тиждень Т${state.selectedCourseWeek}: Не приймається`, cls: 'pill pill-neutral' },
+        };
+        const currentWeekBadge = weekStatus ? weekBadgeMap[weekStatus] : null;
+
+        popupHtml = `
+          <div id="course-modal-backdrop" class="modal-backdrop">
+            <div role="dialog" aria-modal="true" class="modal-card stack-4">
+              <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem;">
+                <div class="stack-1-5">
+                  <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                    <span class="mono-label text-muted">Позиція #${selectedCourse.id}</span>
+                    ${currentWeekBadge ? `<span class="${currentWeekBadge.cls}">${currentWeekBadge.label}</span>` : ''}
+                  </div>
+                  <h3 class="font-bold text-base text-ink leading-snug">${selectedCourse.name}</h3>
+                </div>
+                <button id="close-course-modal-btn" type="button" aria-label="Закрити вікно" style="width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: #FBF8F1; border: 1px solid #DDD3BE; color: #3E463F; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                  ${iconHtml('x')}
+                </button>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <span class="pill pill-neutral" style="background: #EEE6D3; color: #1E2B24;">Доза: ${selectedCourse.dose}</span>
+                <span class="pill pill-neutral" style="background: #EEE6D3; color: #1E2B24;">Курс: ${selectedCourse.duration}</span>
+              </div>
+
+              <div class="stack-1-5" style="border-radius: 1rem; background: rgba(251, 248, 241, 0.92); border: 1px solid #DDD3BE; padding: 1rem;">
+                <div class="mono-label text-sage">Умови старту, перерви та лабораторний контроль</div>
+                <p class="text-xs text-body leading-relaxed" style="color: #2F3A33;">${selectedCourse.notes}</p>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; padding-top: 0.25rem;">
+                <button id="close-course-modal-footer-btn" type="button" style="padding: 0.55rem 1.25rem; border-radius: 9999px; background: #1E2B24; color: #F7F2E9; font-size: 0.78rem; font-weight: 600;">
+                  Зрозуміло
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stack-5">
+          <div class="card-surface p-5 sm-p-6 stack-4">
+            <div>
+              <h2 class="text-xl font-bold text-ink">Схема прийому та дозування (Тижні Т1 – Т15)</h2>
+              <p class="text-xs text-muted" style="margin-top: 0.25rem;">
+                Натисни на назву продукту або будь-яку тижневу ячейку (Т1–Т15), щоб відкрити спливаючу картку з дозуванням, умовами старту та перервами.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem; font-size: 0.75rem; background: rgba(238, 230, 211, 0.78); padding: 0.75rem; border-radius: 1rem; border: 1px solid #DDD3BE;">
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500;">
+                <span style="width: 1rem; height: 1rem; border-radius: 0.35rem; background: #1E2B24; display: inline-block;"></span>
+                Активний прийом (•)
+              </span>
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500;">
+                <span style="width: 1rem; height: 1rem; border-radius: 0.35rem; background: #E2C089; border: 1px solid #D4AA6A; display: inline-block;"></span>
+                За умовою аналізів / УЗД / дози
+              </span>
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500;">
+                <span style="width: 1rem; height: 1rem; border-radius: 0.35rem; background: #DDE5D9; border: 1px solid #B7C7B4; display: inline-block;"></span>
+                Обов’язкова перерва (Селен)
+              </span>
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500; color: #7A7D70;">
+                <span style="width: 1rem; height: 1rem; border-radius: 0.35rem; background: #EBE3D0; border: 1px solid #DDD3BE; display: inline-block;"></span>
+                Не приймається
+              </span>
+            </div>
+
+            <div class="table-scroll">
+              <table style="min-width: 780px; text-align: left;">
+                <thead>
+                  <tr>
+                    <th style="padding: 0.75rem; min-width: 210px; border-right: 1px solid #DDD3BE;">Добавка / Препарат</th>
+                    ${headersHtml}
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+          ${popupHtml}
+        </div>
+      `;
+    }
+
+    function renderLabs() {
+      const systemsHtml = LAB_SYSTEMS.map((sys) => {
+        const isOpen = state.openLabId === sys.id;
+        const markersHtml = sys.markers.map((m) => `
+          <div class="stack-1-5" style="border-radius: 1rem; padding: 0.875rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3;">
+            <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem;">
+              <span class="font-bold text-sm text-ink">${m.name}</span>
+              ${renderStatusBadge(m.status)}
+            </div>
+            <div class="text-xs" style="display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;">
+              <span><strong class="text-body">Зараз:</strong> <span class="font-semibold text-ink">${m.current}</span></span>
+              <span><strong class="text-sage">Оптимум:</strong> <span class="font-semibold text-sage">${m.optimal}</span></span>
+            </div>
+            <p class="text-xs text-muted">${m.note}</p>
+          </div>
+        `).join('');
+
+        return `
+          <div class="card-surface" style="overflow: hidden;">
+            <button
+              type="button"
+              data-lab-id="${sys.id}"
+              class="lab-toggle-btn"
+              style="width: 100%; padding: 1.15rem 1.25rem; text-align: left; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;"
+            >
+              <div class="stack-1">
+                <h3 class="text-base font-bold text-ink">${sys.title}</h3>
+                <p class="text-xs text-muted leading-relaxed">${sys.summary}</p>
+              </div>
+              <div style="width: 2rem; height: 2rem; border-radius: 0.75rem; background: #FBF8F1; border: 1px solid #DDD3BE; color: #1E2B24; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                ${iconHtml(isOpen ? 'chevron-up' : 'chevron-down')}
+              </div>
+            </button>
+
+            ${
+              isOpen
+                ? `<div class="stack-4" style="padding: 0.75rem 1.25rem 1.4rem; border-top: 1px solid #DDD3BE;">
+                    <div class="grid-cols-1-md-2">${markersHtml}</div>
+                    <div class="text-xs leading-relaxed" style="background: rgba(238, 230, 211, 0.78); border-radius: 1rem; padding: 1rem; border: 1px solid #DDD3BE; color: #2F3A33;">
+                      <strong class="text-ink" style="display: block; margin-bottom: 0.25rem;">Чому це відбувається і як ми це вирішуємо:</strong>
+                      ${sys.explanation}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-5">
+          <div class="card-surface p-5 sm-p-6 stack-2">
+            <h2 class="text-xl font-bold text-ink">Як ми читаємо твої аналізи в інтегративній медицині</h2>
+            <p class="text-xs text-body leading-relaxed">
+              Лабораторні «референси» створені, щоб не пропустити вже сформовану хворобу. В інтегративній медицині ми орієнтуємося на <strong>оптимальні значення (оптимуми)</strong> — діапазони, де клітини мають максимум енергії, а гормони й печінка працюють без перевантаження.
+            </p>
+          </div>
+          <div class="stack-4">${systemsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderLifestyle() {
+      const timelineSteps = [
+        {
+          id: 'morning',
+          rhythmLabel: 'Ранок',
+          timeBadge: 'Одразу після пробудження',
+          icon: 'droplets',
+          title: 'Тепла вода та пауза 30–40 хвилин',
+          text: '1 склянка <span class="inline-underline-gold">теплої фільтрованої води</span> (вище кімнатної температури) м’яко пробуджує жовчовідтік. Через 10–15 хв — ранкові краплі під язик. Перший прийом їжі — <span class="inline-underline-gold">не раніше ніж через 30–40 хв</span>.',
+          accent: 'Без кави та фруктів натще',
+          hasExample: false,
+        },
+        {
+          id: 'breakfast',
+          rhythmLabel: 'Сніданок',
+          timeBadge: 'Протягом 1 години після пробудження',
+          icon: 'sun',
+          title: 'Білково-жировий сніданок (основа дня)',
+          text: 'Оптимально — <span class="inline-underline-gold">3 теплі прийоми їжі на день</span> (починати мінімум із <span class="inline-underline-gold">2 повноцінних прийомів</span> замість «голих» фруктів). Сніданок: білок + корисні жири + клітковина + трохи складних вуглеводів.',
+          accent: 'Суворо без фруктів зранку!',
+          hasExample: true,
+          exampleKey: 'breakfast',
+          exampleLabel: 'Приклад тарілки сніданку',
+          exampleText: 'Шакшука з 2 яєць або яйця пашот із рідким жовтком (джерело холіну для жовчі!) + тушковані/запечені овочі + зелень + 1 ст. л. оливкової олії Extra Virgin або половина авокадо + порція вимоченої зеленої гречки або кіноа (30–40 г сухої крупи).',
+        },
+        {
+          id: 'lunch',
+          rhythmLabel: 'Обід',
+          timeBadge: 'Оновлений основний прийом їжі',
+          icon: 'flame',
+          title: 'Щільний обід та правило десерту',
+          text: 'Попередньо замочена сочевиця чи нут/хумус (або дика морська риба — скумбрія, хек, окунь), тушковані хрестоцвітні (броколі, цвітна/брюссельська капуста), зелень, якісна оливкова олія. Ягоди або ківі — <span class="inline-underline-gold">одразу ПІСЛЯ обіду</span>.',
+          accent: 'Ягоди або ківі — лише одразу ПІСЛЯ обіду',
+          hasExample: true,
+          exampleKey: 'lunch',
+          exampleLabel: 'Чому десерт лише після обіду та про помело',
+          exampleText: 'Клітковина, білок і жири з обіду не дають різкого інсулінового стрибка (HOMA-B 135,9%) від ягід чи ківі. Обережно з помело та грейпфрутом: вони пригнічують фермент печінки CYP3A4, тому їх не варто їсти часто і поєднувати з прийомом добавок чи ліків.',
+        },
+        {
+          id: 'dinner',
+          rhythmLabel: 'Вечеря і сон',
+          timeBadge: 'До 19:00 • Сон до 22:00–22:30',
+          icon: 'moon',
+          title: 'Рання легка вечеря та нічний детокс печінки',
+          text: 'За 3–4 години до сну — тепла легка їжа <span class="inline-underline-gold">до 19:00</span> (овочевий суп-пюре, запечені овочі з яйцем). Важкі сирі салати, гриби та бобові переносимо на обід. Сон <span class="inline-underline-gold">до 22:00–22:30</span>, щоб <span class="inline-underline-gold">з 23:00 до 03:00</span> печінка проводила детоксикацію естрогенів.',
+          accent: 'Вікно відновлення печінки 23:00–03:00',
+          hasExample: false,
+        },
+      ];
+
+      const timelineHtml = timelineSteps.map((step, idx) => {
+        const isLast = idx === timelineSteps.length - 1;
+        const isExampleOpen = step.hasExample && !!state.openMealExamples[step.exampleKey];
+
+        return `
+          <div style="display: flex; flex-direction: column;">
+            <div class="stack-2-5" style="width: 100%; border-radius: 1rem; padding: 1rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3;">
+              <div class="stack-2" style="padding-bottom: 0.625rem; border-bottom: 1px solid #EBE3D0;">
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <div style="width: 1.75rem; height: 1.75rem; border-radius: 0.75rem; background: #EEE6D3; border: 1px solid #D8CDB5; color: #3A5A47; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    ${iconHtml(step.icon)}
+                  </div>
+                  <span class="text-sm font-bold text-ink underline-gold">${step.rhythmLabel}</span>
+                </div>
+                <div>
+                  <span class="text-xs font-semibold text-sage" style="text-decoration: underline; text-decoration-color: rgba(205, 174, 116, 0.7); text-underline-offset: 4px;">
+                    ${step.timeBadge}
+                  </span>
+                </div>
+                <div>
+                  <span class="pill pill-neutral" style="background: #EEE6D3; color: #3E463F;">${step.accent}</span>
+                </div>
+              </div>
+
+              <h3 class="font-bold text-sm text-ink">${step.title}</h3>
+              <p class="text-xs text-body leading-relaxed">${step.text}</p>
+              ${
+                step.hasExample
+                  ? `<div style="padding-top: 0.25rem;">
+                      <button type="button" data-meal-example="${step.exampleKey}" class="meal-example-btn text-xs font-semibold text-sage" style="display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: underline;">
+                        <span>${isExampleOpen ? 'Згорнути підказку' : step.exampleLabel}</span>
+                        ${iconHtml(isExampleOpen ? 'chevron-up' : 'chevron-down', 'sm')}
+                      </button>
+                      ${
+                        isExampleOpen
+                          ? `<div class="text-xs leading-relaxed" style="margin-top: 0.5rem; padding: 0.75rem; border-radius: 1rem; background: rgba(238, 230, 211, 0.85); border: 1px solid #DDD3BE; color: #2F3A33;">${step.exampleText}</div>`
+                          : ''
+                      }
+                    </div>`
+                  : ''
+              }
+            </div>
+
+            ${
+              !isLast
+                ? `<div style="display: flex; justify-content: center; padding: 0.35rem 0;">
+                    <div style="height: 1.25rem; border-left: 2px dashed #C5BBA4;"></div>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+
+      const pantryGroups = [
+        {
+          group: 'Крупи, бобові, насіння та горіхи',
+          items: 'Зелена гречка, кіноа, амарант, насіння чіа, нут, сочевиця, волоські горіхи, мигдаль',
+          status: 'База + замочити на ніч',
+          statusTone: 'sage',
+          rule: 'Замочувати на ніч у воді та зливати воду перед варінням — руйнуємо фітинову кислоту, щоб відкрити засвоєння заліза й цинку.',
+        },
+        {
+          group: 'Будівельний білок, овочі та корисні жири',
+          items: 'Яйця з рідким жовтком, вимочені бобові, броколі/цвітна капуста, дика морська риба, оливкова олія EV, авокадо',
+          status: 'Щоденний пріоритет',
+          statusTone: 'sage',
+          rule: 'Достатній білок і калорійність піднімають трансферин (225), підтримують жовчовідтік та виводять щитоподібну залозу з режиму економії.',
+        },
+        {
+          group: 'Ягоди та несолодкі фрукти',
+          items: 'Ягоди, ківі (помело та грейпфрут — рідко й окремо від добавок)',
+          status: 'Лише після обіду',
+          statusTone: 'amber',
+          rule: 'Вживати виключно як десерт одразу після щільного обіду (ніколи натще), щоб не провокувати інсулінові стрибки (HOMA-B 135,9%).',
+        },
+        {
+          group: 'Соя та тофу',
+          items: 'Соєве молоко, тофу, соєві соуси та ізоляти',
+          status: 'Тимчасова пауза',
+          statusTone: 'terra',
+          rule: 'Безпосередньо гальмує перетворення гормону Т4 в активний Т3 та створює додаткове навантаження на естрогенові шляхи.',
+        },
+        {
+          group: 'Глютен та молочні продукти',
+          items: 'Пшениця, манна, випічка, сирники, запіканки, молоко',
+          status: 'Тимчасова пауза',
+          statusTone: 'terra',
+          rule: 'Молочні білки стимулюють інсулін і фактори росту для кіст/міоми, а глютен підтримує аутоімунний фон (АТ-ТПО).',
+        },
+        {
+          group: 'Солодка хурма, соки, цукор і смажене',
+          items: 'Фреші, солодощі, випічка, смаження на оліях Омега-6',
+          status: 'Тимчасова пауза',
+          statusTone: 'terra',
+          rule: 'Швидкі цукри та окислені жири активують утворення небезпечних метаболітів естрогенів та підтримують системне запалення (СРБ).',
+        },
+      ];
+
+      const pantryRowsHtml = pantryGroups.map((row) => {
+        const badgeCls = row.statusTone === 'sage' ? 'pill pill-sage' : row.statusTone === 'amber' ? 'pill pill-amber' : 'pill pill-terra';
+        return `
+          <tr style="vertical-align: top;">
+            <td style="padding: 0.875rem 1rem; border-right: 1px solid #E3DAC4; width: 34%;">
+              <div class="font-bold text-xs text-ink">${row.group}</div>
+              <div class="text-xs text-muted leading-relaxed" style="margin-top: 0.25rem;">${row.items}</div>
+            </td>
+            <td style="padding: 0.875rem 1rem; border-right: 1px solid #E3DAC4; width: 22%; white-space: nowrap;">
+              <span class="${badgeCls}">${row.status}</span>
+            </td>
+            <td class="text-xs text-body leading-relaxed" style="padding: 0.875rem 1rem; width: 44%;">
+              ${row.rule}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-6">
+          <section class="card-surface p-5 sm-p-6 stack-5">
+            <div>
+              <h2 class="text-xl font-bold text-ink">Ритм дня та харчування</h2>
+              <p class="text-xs text-muted" style="margin-top: 0.25rem;">
+                Стабільна енергія для щитоподібної залози, рівний інсулін (HOMA-B 135,9%) та спокійна робота печінки вночі.
+              </p>
+            </div>
+            <div>${timelineHtml}</div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6 stack-4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+              <div>
+                <h2 class="text-xl font-bold text-ink">Продуктовий кошик та правила підготовки</h2>
+                <p class="text-xs text-muted" style="margin-top: 0.25rem;">
+                  Матриця продуктів для максимального засвоєння заліза й цинку та розвантаження печінки
+                </p>
+              </div>
+              <span class="pill pill-neutral" style="background: #EEE6D3; color: #3E463F;">Фокус: білок + мінерали</span>
+            </div>
+
+            <div class="table-scroll">
+              <table style="min-width: 640px; text-align: left;">
+                <thead>
+                  <tr>
+                    <th style="padding: 0.75rem 1rem; border-right: 1px solid #DDD3BE;">Група продуктів</th>
+                    <th style="padding: 0.75rem 1rem; border-right: 1px solid #DDD3BE;">Режим та статус</th>
+                    <th style="padding: 0.75rem 1rem;">Практичне правило для твого організму</th>
+                  </tr>
+                </thead>
+                <tbody>${pantryRowsHtml}</tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6" style="background: rgba(238, 230, 211, 0.82); border-color: #DDD3BE; display: flex; align-items: flex-start; gap: 0.875rem;">
+            <div style="width: 2.5rem; height: 2.5rem; border-radius: 1rem; background: #E3DAC4; color: #3A5A47; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              ${iconHtml('compass', 'lg')}
+            </div>
+            <div class="stack-1-5">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+                <h3 class="text-base font-bold text-ink">Горизонт: як виглядатиме життя після ремісії</h3>
+                <span class="pill pill-neutral" style="background: #FBF8F1; color: #3A5A47;">Правило 80/20</span>
+              </div>
+              <p class="text-xs leading-relaxed" style="color: #2F3A33;">
+                Коли запаси клітин поповняться, жовчовідтік налагодиться, а Т4 почне стабільно переходити в Т3, <strong>велика схема залишиться в минулому</strong>. У спокійній рутині залишаться звичний теплий раціон (правило 80/20: повноцінний сніданок, рання вечеря, мінімум сої/глютену/цукру), 2–3 базові нутрієнти під безм’ясний раціон (<strong>Омега-3, Лецитин, вечірній Магній і підтримуючий B12</strong>), короткі сезонні курси селену й жовчі двічі на рік та щорічний чекап.
+              </p>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderEnvironment() {
+      const habitItems = [
+        {
+          id: 'habit_deodorant',
+          title: 'Дезодорант без алюмінію, парабенів і триклозану',
+          desc: 'Захист лімфовузлів під пахвами поруч із молочними залозами від ксеноестрогенів.',
+        },
+        {
+          id: 'habit_toothpaste',
+          title: 'Зубна паста без фтору',
+          desc: 'Фтор конкурує з йодом і пригнічує роботу щитоподібної залози.',
+        },
+        {
+          id: 'habit_plastic',
+          title: 'Без гарячого у пластику, мікрохвильовки, фольги й рукава',
+          desc: 'Готування та зберігання лише у склі, чавуні, нержавійці або пергаменті.',
+        },
+        {
+          id: 'habit_receipts',
+          title: 'Не брати в руки магазинні термочеки',
+          desc: 'Термопапір містить бісфенол А (потужний ксеноестроген).',
+        },
+        {
+          id: 'habit_movement',
+          title: 'М’яка активність: ходьба, пілатес, йога, розтяжка',
+          desc: 'Без виснажливих кардіо/силових, голодування, тюбажів та гарячих саун на 2 місяці.',
+        },
+        {
+          id: 'habit_sleep',
+          title: 'Засинання до 22:00–22:30',
+          desc: 'З 23:00 до 03:00 триває пік детоксу естрогенів у печінці та відновлення наднирників.',
+        },
+      ];
+
+      const completedHabitsCount = habitItems.filter((h) => !!state.checkedHabits[h.id]).length;
+
+      const habitsHtml = habitItems.map((habit) => {
+        const isChecked = !!state.checkedHabits[habit.id];
+        return `
+          <div
+            data-habit-id="${habit.id}"
+            class="habit-row p-4"
+            style="cursor: pointer; border-radius: 1rem; border: 1px solid ${isChecked ? '#CDAE74' : '#E0D7C3'}; background-color: ${isChecked ? 'rgba(238, 230, 211, 0.88)' : 'rgba(251, 248, 241, 0.84)'}; display: flex; align-items: flex-start; gap: 0.75rem;"
+          >
+            <div style="margin-top: 2px; flex-shrink: 0;">
+              ${
+                isChecked
+                  ? `<div style="width: 1.25rem; height: 1.25rem; border-radius: 0.375rem; background: #1E2B24; color: #F7F2E9; display: flex; align-items: center; justify-content: center;">${iconHtml('check', 'sm')}</div>`
+                  : `<div style="width: 1.25rem; height: 1.25rem; border-radius: 0.375rem; border: 2px solid #C5BBA4; background: #F7F2E9;"></div>`
+              }
+            </div>
+            <div class="stack-1">
+              <div class="font-bold text-xs" style="${isChecked ? 'text-decoration: line-through; color: #7A7D70;' : 'color: #1E2B24;'}">
+                ${habit.title}
+              </div>
+              <p class="text-xs text-muted leading-relaxed">${habit.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-6">
+          <section class="card-surface p-5 sm-p-6 stack-4">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding-bottom: 1rem; border-bottom: 1px solid #DDD3BE;">
+              <div>
+                <h2 class="text-xl font-bold text-ink" style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="color: #3A5A47; display: inline-flex;">${iconHtml('home', 'lg')}</span>
+                  <span>Середовище, побутовий детокс та рух</span>
+                </h2>
+                <p class="text-xs text-muted" style="margin-top: 0.25rem;">
+                  Відмічай звички, які вже впроваджені в щоденний побут для захисту молочних залоз, щитоподібної залози та гормонального балансу
+                </p>
+              </div>
+              <span class="pill pill-neutral">Впроваджено: ${completedHabitsCount} з ${habitItems.length}</span>
+            </div>
+
+            <div class="grid-cols-1-md-2">${habitsHtml}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSafety() {
+      const testBlocks = [
+        {
+          stageTitle: 'Кінець 2-го тижня (ворота перед стартом 3-го тижня)',
+          tests: [
+            { id: 't2_uzd', label: 'УЗД органів черевної порожнини (ОЧП) — перевірити відсутність великих каменів у жовчному перед Артишоком' },
+            { id: 't2_crp', label: 'Свіжий СРБ (кількісний) — підтвердити < 1,0 мг/л для старту Ліпосомального заліза' },
+            { id: 't2_homo', label: 'Гомоцистеїн — перевірити статус метилювання (якщо > 7 мкмоль/л, вводимо KAL Methyl Folate)' },
+            { id: 't2_copper', label: 'Мідь + Церулоплазмін — оцінити баланс для дозування Цинку на тижнях 5–8' },
+            { id: 't2_opt', label: '(За можливості) Вільний тестостерон та Інсулін натще' },
+          ],
+        },
+        {
+          stageTitle: '8-й тиждень (після завершення базового 2-місячного курсу)',
+          tests: [
+            { id: 't8_thyroid', label: 'ТТГ + Вільний Т4 + Вільний Т3 (розрахунок ІПК > 0,33) + АТ-ТПО' },
+            { id: 't8_alp', label: 'Лужна фосфатаза (ЛФ) — контроль підняття з 40 у бік 60+ Од/л' },
+            { id: 't8_ferritin', label: 'Феритин (через 7–10 днів після паузи в залізі, ціль — рух до 50–60+) + Трансферин + СРБ' },
+            { id: 't8_b12', label: 'Вітамін B12 + Гомоцистеїн (ціль 5–7 мкмоль/л)' },
+          ],
+        },
+        {
+          stageTitle: 'Наприкінці 12-го тижня',
+          tests: [
+            { id: 't12_uzd', label: 'Контрольне УЗД молочних залоз та органів малого таза (оцінка динаміки міоми 5–8 мм та аденоміозу)' },
+          ],
+        },
+      ];
+
+      const blocksHtml = testBlocks.map((block) => {
+        const testsHtml = block.tests.map((test) => {
+          const checked = !!state.checkedTests[test.id];
+          return `
+            <div data-test-id="${test.id}" class="test-check-row" style="cursor: pointer; padding: 0.5rem; border-radius: 0.75rem; display: flex; align-items: flex-start; gap: 0.75rem;">
+              <span style="margin-top: 2px; flex-shrink: 0; color: ${checked ? '#1E2B24' : '#BFB59C'};">
+                ${iconHtml(checked ? 'check-circle-2' : 'circle')}
+              </span>
+              <span class="text-xs" style="${checked ? 'text-decoration: line-through; color: #7A7D70;' : 'color: #1E2B24;'}">${test.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="stack-2-5" style="border-radius: 1rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3; padding: 1rem;">
+            <div class="font-bold text-sm text-sage" style="display: flex; align-items: center; gap: 0.5rem;">
+              ${iconHtml('file-check-2')}
+              <span>${block.stageTitle}</span>
+            </div>
+            <div class="stack-2">${testsHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="stack-6">
+          <section class="card-surface p-5 sm-p-6 stack-4" style="background: rgba(251, 235, 219, 0.82); border-color: #E4CEC2;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+              <div style="width: 2.5rem; height: 2.5rem; border-radius: 1rem; background: #E9CFC2; color: #7B3F33; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                ${iconHtml('shield-alert', 'lg')}
+              </div>
+              <div>
+                <h2 class="text-xl font-bold" style="color: #5E2E24;">Червона зона безпеки: суворі обмеження</h2>
+                <p class="text-xs" style="color: #7B4B3F;">Правила, яких важливо дотримуватися без винятків</p>
+              </div>
+            </div>
+
+            <div class="grid-cols-1-md-2 text-xs">
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>1. Алергія на фторхінолони:</strong> зафіксувати у всіх медичних картках.
+              </div>
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>2. Без Йоду / Келпу:</strong> не приймати, поки АТ-ТПО (41,3) не знизяться &lt; 10 під контролем лікаря.
+              </div>
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>3. Без Індол-3-карбінолу, DIM та Вітексу:</strong> при невисокому естрадіолі (36,0) Індол/DIM можуть надмірно знизити естрогени, а Вітекс не рекомендований при міомі.
+              </div>
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>4. Без КОК:</strong> ще більше підвищать ГСПГ (який уже 163), заблокують вільний тестостерон і перевантажать печінку.
+              </div>
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>5. Без неактивного B6 (піридоксину) та фолієвої кислоти:</strong> B6 у крові вже завищений (62,5); використовуємо лише біоактивні форми за графіком.
+              </div>
+              <div style="padding: 0.875rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.88); border: 1px solid #E6D5CB; color: #4E352D;">
+                <strong>6. Без заліза при СРБ ≥ 1,0 та без сліпих чисток:</strong> залізо стартує лише після підтвердження СРБ &lt; 1,0 мг/л.
+              </div>
+            </div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6 stack-3">
+            <h3 class="text-base font-bold text-ink">Коли коригувати або відкочувати дозування (сигнали тіла)</h3>
+            <div class="grid-cols-1-md-3 text-xs text-body">
+              <div class="stack-1" style="padding: 1rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3;">
+                <div class="font-bold text-ink">Таурин / BroccoMax</div>
+                <p>Якщо падає артеріальний тиск або з’являється дискомфорт на сірку — залишаємося на 250 мг таурину або робимо паузу.</p>
+              </div>
+              <div class="stack-1" style="padding: 1rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3;">
+                <div class="font-bold text-ink">TRI B12 / Метилфолат / L-глутамін</div>
+                <p>Якщо виникає роздратованість, тривога, головний біль, роїння думок або важкість заснути — знижуємо дозу B12 до попередньої або скасовуємо L-глутамін.</p>
+              </div>
+              <div class="stack-1" style="padding: 1rem; border-radius: 1rem; background: rgba(251, 248, 241, 0.84); border: 1px solid #E0D7C3;">
+                <div class="font-bold text-ink">Цинк-L-карнозин натще</div>
+                <p>Якщо прийом за 30 хв до їжі викликає нудоту чи біль у шлунку — переносимо прийом строго на початок обіду з першими шматками їжі.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="card-surface p-5 sm-p-6 stack-4">
+            <div style="display: flex; align-items: center; gap: 0.625rem;">
+              <span style="color: #3A5A47; display: inline-flex;">${iconHtml('stethoscope', 'lg')}</span>
+              <div>
+                <h3 class="text-base font-bold text-ink">Календар контрольних точок та обстежень</h3>
+                <p class="text-xs text-muted">Відмічай здані аналізи та пройдені УЗД по ходу протоколу</p>
+              </div>
+            </div>
+            <div class="stack-4">${blocksHtml}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. ГОЛОВНИЙ РЕНДЕР ТА ОБРОБНИКИ ПОДІЙ (З ПІДТРИМКОЮ СВАЙПІВ НА IPAD/ТЕЛЕФОНІ)
+    // =========================================================================
+
+    function renderApp() {
+      renderChrome();
+      const mainEl = document.getElementById('main-content');
+
+      if (state.activeTab === 'overview') mainEl.innerHTML = renderOverview();
+      else if (state.activeTab === 'schedule') mainEl.innerHTML = renderSchedule();
+      else if (state.activeTab === 'matrix') mainEl.innerHTML = renderMatrix();
+      else if (state.activeTab === 'labs') mainEl.innerHTML = renderLabs();
+      else if (state.activeTab === 'lifestyle') mainEl.innerHTML = renderLifestyle();
+      else if (state.activeTab === 'environment') mainEl.innerHTML = renderEnvironment();
+      else if (state.activeTab === 'safety') mainEl.innerHTML = renderSafety();
+
+      hydrateStaticIcons();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.activeTab = btn.getAttribute('data-tab');
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+
+      document.querySelectorAll('.goto-tab-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.activeTab = btn.getAttribute('data-goto-tab');
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+      });
+
+      document.querySelectorAll('.gate-card').forEach((card) => {
+        card.onclick = () => {
+          const gid = card.getAttribute('data-gate-id');
+          state.gates[gid] = !state.gates[gid];
+          saveStorage('fn_navigator_gates_v1', state.gates);
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.selectedStage = btn.getAttribute('data-stage');
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.onclick = () => {
+          state.scheduleFilter = btn.getAttribute('data-filter');
+          renderApp();
+        };
+      });
+
+      const searchInput = document.getElementById('schedule-search-input');
+      if (searchInput) {
+        searchInput.oninput = (e) => {
+          const pos = e.target.selectionStart;
+          state.scheduleSearch = e.target.value;
+          renderApp();
+          const newInput = document.getElementById('schedule-search-input');
+          if (newInput) {
+            newInput.focus();
+            newInput.setSelectionRange(pos, pos);
+          }
+        };
+      }
+
+      document.querySelectorAll('.check-item-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const itemId = btn.getAttribute('data-check-item');
+          const key = `${state.selectedStage}_${itemId}`;
+          state.checkedItems[key] = !state.checkedItems[key];
+          saveStorage('fn_navigator_checks_v1', state.checkedItems);
+          renderApp();
+        };
+      });
+
+      const resetDayBtn = document.getElementById('reset-day-btn');
+      if (resetDayBtn) {
+        resetDayBtn.onclick = () => {
+          const stageSchedule = getScheduleForStage(state.selectedStage, state.gates);
+          stageSchedule.forEach((item) => {
+            delete state.checkedItems[`${state.selectedStage}_${item.id}`];
+          });
+          saveStorage('fn_navigator_checks_v1', state.checkedItems);
+          renderApp();
+        };
+      }
+
+      document.querySelectorAll('.expand-item-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const key = btn.getAttribute('data-expand-item');
+          state.expandedItemId = state.expandedItemId === key ? null : key;
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.course-cell').forEach((cell) => {
+        cell.onclick = () => {
+          state.selectedCourseId = Number(cell.getAttribute('data-course-id'));
+          const wAttr = cell.getAttribute('data-week');
+          state.selectedCourseWeek = wAttr ? Number(wAttr) : null;
+          renderApp();
+        };
+      });
+
+      const closeCourseModal = () => {
+        state.selectedCourseId = null;
+        state.selectedCourseWeek = null;
+        renderApp();
+      };
+
+      const closeModalBtn = document.getElementById('close-course-modal-btn');
+      if (closeModalBtn) closeModalBtn.onclick = closeCourseModal;
+
+      const closeModalFooterBtn = document.getElementById('close-course-modal-footer-btn');
+      if (closeModalFooterBtn) closeModalFooterBtn.onclick = closeCourseModal;
+
+      const modalBackdrop = document.getElementById('course-modal-backdrop');
+      if (modalBackdrop) {
+        modalBackdrop.onclick = (e) => {
+          if (e.target === modalBackdrop) closeCourseModal();
+        };
+      }
+
+      document.querySelectorAll('.lab-toggle-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const lid = btn.getAttribute('data-lab-id');
+          state.openLabId = state.openLabId === lid ? null : lid;
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.meal-example-btn').forEach((btn) => {
+        btn.onclick = () => {
+          const key = btn.getAttribute('data-meal-example');
+          state.openMealExamples[key] = !state.openMealExamples[key];
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.habit-row').forEach((row) => {
+        row.onclick = () => {
+          const hid = row.getAttribute('data-habit-id');
+          state.checkedHabits[hid] = !state.checkedHabits[hid];
+          saveStorage('fn_navigator_habits_v1', state.checkedHabits);
+          renderApp();
+        };
+      });
+
+      document.querySelectorAll('.test-check-row').forEach((row) => {
+        row.onclick = () => {
+          const tid = row.getAttribute('data-test-id');
+          state.checkedTests[tid] = !state.checkedTests[tid];
+          saveStorage('fn_navigator_tests_v1', state.checkedTests);
+          renderApp();
+        };
+      });
+    }
+
+    // Підтримка горизонтального свайпу між розділами на телефонах та iPad (крім таблиць із прокруткою)
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchInsideScrollable = false;
+
+    document.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchInsideScrollable = !!(e.target && e.target.closest('.table-scroll, .capsule-list'));
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      if (touchInsideScrollable || state.selectedCourseId !== null) return;
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        const currentIdx = NAV_ITEMS.findIndex((i) => i.id === state.activeTab);
+        if (dx < 0 && currentIdx < NAV_ITEMS.length - 1) {
+          state.activeTab = NAV_ITEMS[currentIdx + 1].id;
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (dx > 0 && currentIdx > 0) {
+          state.activeTab = NAV_ITEMS[currentIdx - 1].id;
+          renderApp();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }, { passive: true });
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', renderApp);
+    } else {
+      renderApp();
+    }
+  </script>
+</body>
+</html>
